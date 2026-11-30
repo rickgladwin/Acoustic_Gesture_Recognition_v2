@@ -1,0 +1,40 @@
+{
+  "model": "vit",
+  "mode": "perp",
+  "subject": "Subject_4",
+  "n_classes": 12,
+  "metrics": {
+    "accuracy": 0.38166666666666665,
+    "precision_macro": 0.35049854654103957,
+    "recall_macro": 0.38166666666666665,
+    "f1_macro": 0.3059356143042775
+  },
+  "confusion_matrix_path": "results/figs/vit/cm_vit_subject_4_50_epochs_20260910_195125.png",
+  "params": {
+    "image_size": 224,
+    "epochs": 50,
+    "batch_size": 256,
+    "seed": 42,
+    "val_split": 0.1
+  },
+  "training_details": {
+    "image_dimensions": "224x224",
+    "patches_per_dim": "16",
+    "attn_bias": "attn_bias_sigmoid",
+    "bias_strength": 0.0,
+    "epochs": 50,
+    "batch_size": 256,
+    "learning_rate": 5e-05,
+    "val_split": 0.1,
+    "training_set_size": 4320,
+    "training_duration": "00:06:13.93",
+    "max_val_acc": "0.3542",
+    "max_val_acc_epoch": 49,
+    "testing_set_size": 1200,
+    "testing_duration": "00:00:03.798",
+    "processor_type": "Apple M4 Max",
+    "cpu_cores": "16",
+    "gpu_cores": "40",
+    "test_accuracy": "0.3817"
+  }
+}

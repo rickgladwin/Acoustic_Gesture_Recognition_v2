@@ -1,0 +1,30 @@
+{
+  "model": "cnn",
+  "mode": "perp",
+  "subject": "Subject_4",
+  "n_classes": 12,
+  "metrics": {
+    "accuracy": 0.6925,
+    "precision_macro": 0.6782198086947191,
+    "recall_macro": 0.6925,
+    "f1_macro": 0.6649530505489499
+  },
+  "confusion_matrix_path": "results/figs/cnn/cm_cnn_subject_4_20_epochs_20260727_195207.png",
+  "params": {
+    "image_size": 320,
+    "epochs": 20,
+    "batch_size": 64,
+    "seed": 42,
+    "val_split": 0.1,
+    "filters": [
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "dense": 64,
+    "dropout": 0.5,
+    "lr": 1e-05
+  }
+}
