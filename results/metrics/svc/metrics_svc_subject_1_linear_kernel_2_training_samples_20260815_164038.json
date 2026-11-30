@@ -1,0 +1,21 @@
+{
+  "model": "svc_linear",
+  "mode": "perp",
+  "subject": "Subject_1",
+  "n_classes": 12,
+  "metrics": {
+    "accuracy": 0.16583333333333333,
+    "precision_macro": 0.05351565592233568,
+    "recall_macro": 0.16583333333333333,
+    "f1_macro": 0.07341821134498028
+  },
+  "confusion_matrix_path": "results/figs/svc/cm_svc_subject_1_linear_kernel_2_training_samples_20260815_164038.png",
+  "params": {
+    "kernel": "linear",
+    "C": 10.0,
+    "gamma": "ignored",
+    "max_iter": 2000,
+    "class_weight": null,
+    "standardize": true
+  }
+}
