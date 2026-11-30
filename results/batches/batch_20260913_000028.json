@@ -1,0 +1,1 @@
+{"attn_bias_sigmoid": [{"epochs": 250, "attn_bias_strength": 0.0, "training_run_duration": "0:30:57.034770", "test_accuracy": 0.875}, {"epochs": 250, "attn_bias_strength": 0.0, "training_run_duration": "0:30:55.974447", "test_accuracy": 0.9908}, {"epochs": 250, "attn_bias_strength": 0.0, "training_run_duration": "0:31:11.430269", "test_accuracy": 0.4783}], "attn_bias_combo": []}
