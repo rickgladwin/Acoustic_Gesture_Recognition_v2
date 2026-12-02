@@ -50,8 +50,7 @@ def get_test_accuracies(batch_results: dict[str, object], bias_type: AttentionBi
     # test_accuracies: dict[str, object] = {}
     trial_data: list[dict[str, object]] = batch_results[bias_type.value]
     test_accuracies: list[float] = [float(x["test_accuracy"]) for x in trial_data if x["attn_bias_strength"] == bias_strength]
-
-    print(f'returning test_accuracies: {test_accuracies}')
+    # print(f'returning test_accuracies: {test_accuracies}')
 
     return test_accuracies
 
@@ -63,12 +62,28 @@ chart_colors: dict[str, str] = {
     "midnight_green": "#001607",
 }
 
+hist_colors = [
+    chart_colors["bright_lime"],
+    chart_colors["deep_blue"],
+    chart_colors["mid_pink"],
+    chart_colors["dim_orange"],
+    chart_colors["midnight_green"],
+]
+
+config_labels = [
+    "0.00 strength (no bias)",
+    "0.25 strength sigmoid bias",
+    "0.25 strength combo bias",
+    "4.00 strength sigmoid bias",
+    "4.00 strength combo bias",
+]
+
 def plot_50_epochs_histogram() -> None:
 
     batch_results_filepath_sigmoid_50: Path = Path("results/batches/batch_20260910_194457.json")
-    batch_results_sigmoid_50: dict[str, object] = get_batch_results(batch_results_filepath_sigmoid_50)
+    # batch_results_sigmoid_50: dict[str, object] = get_batch_results(batch_results_filepath_sigmoid_50)
     batch_results_filepath_combo_50: Path = Path("results/batches/batch_20260911_095721.json")
-    batch_results_combo_50: dict[str, object] = get_batch_results(batch_results_filepath_combo_50)
+    # batch_results_combo_50: dict[str, object] = get_batch_results(batch_results_filepath_combo_50)
 
     test_configurations: list[dict[str, AttentionBiasType | float | Path]] = [
         {
@@ -99,21 +114,9 @@ def plot_50_epochs_histogram() -> None:
     ]
 
     datasets: list[list[float]] = []
-    colors = [
-        chart_colors["bright_lime"],
-        chart_colors["deep_blue"],
-        chart_colors["mid_pink"],
-        chart_colors["dim_orange"],
-        chart_colors["midnight_green"],
-    ]
-
-    config_labels = [
-        "0.00 strength (no bias)",
-        "0.25 strength sigmoid bias",
-        "0.25 strength combo bias",
-        "4.00 strength sigmoid bias",
-        "4.00 strength combo bias",
-    ]
+    # NOTE: these colours have been chosen to have distinct and evenly spaced luminance
+    # in an HCL (Hue, Chroma, Luminance) color space. The resulting plot should have
+    # distinct bar colours whether the figure is printed in colour or greyscale.
 
     for test_config in test_configurations:
         batch_json: dict[str, object] = get_batch_results(test_config["batch_filepath"])
@@ -121,17 +124,9 @@ def plot_50_epochs_histogram() -> None:
         print(f'{test_config["bias_type"]} strength {test_config["bias_strength"]} accuracies count: {len(test_accuracies)}')
         datasets.append(test_accuracies)
 
-
-    # TODO: create labels
-    # TODO: label x axis every 0.025 (on the interval)
-    # TODO: add x axis tickmarks
-    # TODO: match fetched data to that used in Numbers analysis (number of trials being fetched is greater than 30?)
-
-
-    # hist_bins: list[float] = [x*0.025 for x in range(0, 41)]
     hist_bins = np.linspace(0, 1, 41)
-    print(f'hist bins: {hist_bins}')
-    print(f'hist bins length: {len(hist_bins)}')
+    # print(f'hisxt bins: {hist_bins}')
+    # print(f'hist bins length: {len(hist_bins)}')
 
     x_axis_labels: list[str] = []
     for i in range(0, 41):
@@ -139,6 +134,7 @@ def plot_50_epochs_histogram() -> None:
 
     # calculate frequency max
     all_frequencies = [
+        # frequency, bins = np.histogram(dataset, bins)
         np.histogram(dataset, bins=hist_bins)[0]
         for dataset in datasets
     ]
@@ -148,7 +144,6 @@ def plot_50_epochs_histogram() -> None:
         for frequencies in all_frequencies
     )
 
-    # print(f'frequency_max: {frequency_max}')
     y_axis_ticks: list[int] = list(range(0, (frequency_max + 1)))
 
     fig, ax0 = plt.subplots(nrows=1, ncols=1, figsize=(16, 6), dpi=150)
@@ -157,8 +152,8 @@ def plot_50_epochs_histogram() -> None:
         bins=hist_bins,
         density=False,
         histtype="bar",
-        color=colors,
-        rwidth=0.9,
+        color=hist_colors,
+        rwidth=0.98,
         label=config_labels
     )
     ax0.legend(prop={"size": 10})
@@ -171,14 +166,14 @@ def plot_50_epochs_histogram() -> None:
     )
     ax0.set_xticks(ticks=hist_bins, labels=x_axis_labels, rotation=-90)
     ax0.set_xlim(left=0, right=1)
-    # random chance bin (1/12 ≈ 0.0833)
+    # highlight the random chance bin (1/12 ≈ 0.0833)
     ax0.axvspan(
         0.0750,
         0.1000,
         ymin=0,
         ymax=1,
         color="gray",
-        alpha=0.25
+        alpha=0.15
     )
     ax0.set_title("Test accuracy histogram for ViT trained for 50 epochs\nwith and without attention bias (n=30)")
 
