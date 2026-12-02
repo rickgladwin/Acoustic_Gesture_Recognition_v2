@@ -108,28 +108,79 @@ def plot_50_epochs_histogram() -> None:
     ]
 
     config_labels = [
-        "0.00 strength",
-        "0.25 strength sigmoid",
-        "0.25 strength combo",
-        "4.00 strength sigmoid",
-        "4.00 strength combo",
+        "0.00 strength (no bias)",
+        "0.25 strength sigmoid bias",
+        "0.25 strength combo bias",
+        "4.00 strength sigmoid bias",
+        "4.00 strength combo bias",
     ]
 
     for test_config in test_configurations:
         batch_json: dict[str, object] = get_batch_results(test_config["batch_filepath"])
-        datasets.append(get_test_accuracies(batch_json, test_config["bias_type"], float(test_config["bias_strength"])))
+        test_accuracies: list[float] = get_test_accuracies(batch_json, test_config["bias_type"], float(test_config["bias_strength"]))
+        print(f'{test_config["bias_type"]} strength {test_config["bias_strength"]} accuracies count: {len(test_accuracies)}')
+        datasets.append(test_accuracies)
+
 
     # TODO: create labels
     # TODO: label x axis every 0.025 (on the interval)
     # TODO: add x axis tickmarks
     # TODO: match fetched data to that used in Numbers analysis (number of trials being fetched is greater than 30?)
 
-    x_axis_labels: list[str] = []
 
-    fig, ax0 = plt.subplots(nrows=1, ncols=1)
-    ax0.hist(datasets, bins=40, density=True, histtype="bar", color=colors, label=config_labels)
+    # hist_bins: list[float] = [x*0.025 for x in range(0, 41)]
+    hist_bins = np.linspace(0, 1, 41)
+    print(f'hist bins: {hist_bins}')
+    print(f'hist bins length: {len(hist_bins)}')
+
+    x_axis_labels: list[str] = []
+    for i in range(0, 41):
+        x_axis_labels.append(f'{i*0.025:.4f}')
+
+    # calculate frequency max
+    all_frequencies = [
+        np.histogram(dataset, bins=hist_bins)[0]
+        for dataset in datasets
+    ]
+
+    frequency_max = max(
+        int(max(frequencies))
+        for frequencies in all_frequencies
+    )
+
+    # print(f'frequency_max: {frequency_max}')
+    y_axis_ticks: list[int] = list(range(0, (frequency_max + 1)))
+
+    fig, ax0 = plt.subplots(nrows=1, ncols=1, figsize=(16, 6), dpi=150)
+    ax0.hist(
+        datasets,
+        bins=hist_bins,
+        density=False,
+        histtype="bar",
+        color=colors,
+        rwidth=0.9,
+        label=config_labels
+    )
     ax0.legend(prop={"size": 10})
-    ax0.set_title("Test accuracy histogram for ViT trained for 50 epochs with and without bias (n=30)")
+    ax0.set_yticks(y_axis_ticks)
+    ax0.grid(
+        axis="y",
+        linestyle="--",
+        linewidth=0.8,
+        alpha=0.6
+    )
+    ax0.set_xticks(ticks=hist_bins, labels=x_axis_labels, rotation=-90)
+    ax0.set_xlim(left=0, right=1)
+    # random chance bin (1/12 ≈ 0.0833)
+    ax0.axvspan(
+        0.0750,
+        0.1000,
+        ymin=0,
+        ymax=1,
+        color="gray",
+        alpha=0.25
+    )
+    ax0.set_title("Test accuracy histogram for ViT trained for 50 epochs\nwith and without attention bias (n=30)")
 
     fig.tight_layout()
     plt.show()
