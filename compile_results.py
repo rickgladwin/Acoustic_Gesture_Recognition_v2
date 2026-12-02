@@ -44,10 +44,10 @@ from run_training_sequence import AttentionBiasType
 ## 150 epochs (n=30)
 
 ## 250 epochs (n=10)
-# results/batches/batch_20260913_000028.json (no bias)
 # results/batches/batch_20260909_050054.json
 # results/batches/batch_20260910_071618.json
 # results/batches/batch_20260910_135057.json
+# results/batches/batch_20260913_000028.json (no bias)
 
 def get_batch_results(batch_results_filepath: Path) -> dict[str, object]:
     with open(batch_results_filepath, "r") as f:
@@ -88,6 +88,8 @@ config_labels = [
     "4.00 strength sigmoid bias",
     "4.00 strength combo bias",
 ]
+
+# def get_metrics_files_for_epochs_and_
 
 def plot_50_epochs_histogram() -> None:
 
@@ -189,44 +191,68 @@ def plot_50_epochs_histogram() -> None:
 
 def plot_250_epochs_histogram() -> None:
     # TODO: combine data from all 250 epoch batches (n=10 total)
+    batch_results_filepaths_sigmoid_250: list[Path] = [
+        Path("results/batches/batch_20260913_000028.json"),
+        Path("results/batches/batch_20260909_050054.json"),
+        Path("results/batches/batch_20260910_071618.json"),
+        Path("results/batches/batch_20260910_135057.json"),
+    ]
     # batch_results_filepath_sigmoid_250: Path = Path("results/batches/batch_20260913_000028.json")
-    batch_results_filepath_sigmoid_250: Path = Path("results/batches/batch_20260909_050054.json")
-    # batch_results_filepath_combo_250: Path = Path("results/batches/batch_20260913_000028.json")
-    batch_results_filepath_combo_250: Path = Path("results/batches/batch_20260909_050054.json")
+    # batch_results_filepath_sigmoid_250: Path = Path("results/batches/batch_20260909_050054.json")
+    # batch_results_filepath_sigmoid_250: Path = Path("results/batches/batch_20260910_071618.json")
+    # batch_results_filepath_sigmoid_250: Path = Path("results/batches/batch_20260910_135057.json")
 
-    test_configurations: list[dict[str, AttentionBiasType | float | Path]] = [
+    batch_results_filepaths_combo_250: list[Path] = [
+        Path("results/batches/batch_20260913_000028.json"),
+        Path("results/batches/batch_20260909_050054.json"),
+        Path("results/batches/batch_20260910_071618.json"),
+        Path("results/batches/batch_20260910_135057.json"),
+    ]
+    # batch_results_filepath_combo_250: Path = Path("results/batches/batch_20260913_000028.json")
+    # batch_results_filepath_combo_250: Path = Path("results/batches/batch_20260909_050054.json")
+    # batch_results_filepath_combo_250: Path = Path("results/batches/batch_20260910_071618.json")
+    # batch_results_filepath_combo_250: Path = Path("results/batches/batch_20260910_135057.json")
+
+    # results/batches/batch_20260913_000028.json (no bias)
+    # results/batches/batch_20260909_050054.json
+    # results/batches/batch_20260910_071618.json
+    # results/batches/batch_20260910_135057.json
+
+    test_configurations: list[dict[str, AttentionBiasType | float | list[Path]]] = [
         {
             "bias_type": AttentionBiasType.SIGMOID,
             "bias_strength": 0.0,
-            "batch_filepath": batch_results_filepath_sigmoid_250,
+            "batch_filepaths": batch_results_filepaths_sigmoid_250,
         },
         {
             "bias_type": AttentionBiasType.SIGMOID,
             "bias_strength": 0.25,
-            "batch_filepath": batch_results_filepath_sigmoid_250
+            "batch_filepaths": batch_results_filepaths_sigmoid_250
         },
         {
             "bias_type": AttentionBiasType.COMBO,
             "bias_strength": 0.25,
-            "batch_filepath": batch_results_filepath_combo_250
+            "batch_filepaths": batch_results_filepaths_combo_250
         },
         {
             "bias_type": AttentionBiasType.SIGMOID,
             "bias_strength": 4.00,
-            "batch_filepath": batch_results_filepath_sigmoid_250
+            "batch_filepaths": batch_results_filepaths_sigmoid_250
         },
         {
             "bias_type": AttentionBiasType.COMBO,
             "bias_strength": 4.00,
-            "batch_filepath": batch_results_filepath_combo_250
+            "batch_filepaths": batch_results_filepaths_combo_250
         },
     ]
 
     datasets: list[list[float]] = []
 
     for test_config in test_configurations:
-        batch_json: dict[str, object] = get_batch_results(test_config["batch_filepath"])
-        test_accuracies: list[float] = get_test_accuracies(batch_json, test_config["bias_type"], float(test_config["bias_strength"]))
+        test_accuracies: list[float] = []
+        for filepath in test_config["batch_filepaths"]:
+            batch_json: dict[str, object] = get_batch_results(filepath)
+            test_accuracies.extend(get_test_accuracies(batch_json, test_config["bias_type"], float(test_config["bias_strength"])))
         print(f'{test_config["bias_type"]} strength {test_config["bias_strength"]} accuracies count: {len(test_accuracies)}')
         datasets.append(test_accuracies)
 
@@ -286,6 +312,8 @@ def plot_250_epochs_histogram() -> None:
     fig.tight_layout()
     plt.show()
 
+# TODO: add histogram for 150 epochs
+# TODO: add summary metrics tables for all epochs counts
 
 if __name__ == "__main__":
     # plot_50_epochs_histogram()
