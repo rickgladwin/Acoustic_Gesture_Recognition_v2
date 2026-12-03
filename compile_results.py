@@ -191,7 +191,7 @@ def plot_50_epochs_histogram() -> None:
         rwidth=0.98,
         label=config_labels
     )
-    ax0.legend(prop={"size": 10})
+    ax0.legend(prop={"size": 10}, loc="upper center")
     ax0.set_yticks(y_axis_ticks)
     ax0.grid(
         axis="y",
@@ -542,11 +542,10 @@ def plot_250_epochs_histogram() -> None:
     fig.tight_layout()
     plt.show()
 
-# TODO: add histogram for 150 epochs
 # TODO: add summary metrics tables for all epochs counts
 # TODO: (maybe) do batch runs for 250 epochs, 0.25 strength?
 
 if __name__ == "__main__":
-    # plot_50_epochs_histogram()
+    plot_50_epochs_histogram()
     plot_150_epochs_histogram()
-    # plot_250_epochs_histogram()
+    plot_250_epochs_histogram()
