@@ -542,8 +542,12 @@ def plot_250_epochs_histogram() -> None:
     fig.tight_layout()
     plt.show()
 
-# TODO: add summary metrics tables for all epochs counts
+# TODO: add summary metrics tables for all epochs counts (piggyback on histogram functions for now)
 # TODO: (maybe) do batch runs for 250 epochs, 0.25 strength?
+
+
+def generate_summary_metrics_table() -> None:
+    pass
 
 if __name__ == "__main__":
     plot_50_epochs_histogram()
