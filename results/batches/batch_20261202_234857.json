@@ -1,0 +1,1 @@
+{"attn_bias_combo": [{"epochs": 1, "attn_bias_strength": 0.25, "training_run_duration": "0:00:30.303474", "test_accuracy": 0.09}], "attn_bias_patch_combo": [{"epochs": 1, "attn_bias_strength": 1.0, "training_run_duration": "0:02:50.326333", "test_accuracy": 0.1575}]}

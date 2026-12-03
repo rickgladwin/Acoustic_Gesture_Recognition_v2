@@ -41,7 +41,8 @@ if __name__ == "__main__":
         # 'attn_bias_combo':   [ 0.10 ],
         # 'attn_bias_sigmoid': [ 0.0 ],
         # 'attn_bias_sigmoid': [ 0.75 ],
-        'attn_bias_combo':   [ 0.10, 0.75 ],
+        # AttentionBiasType.COMBO.value:   [ 0.25 ],
+        # AttentionBiasType.SIGMOID.value:   [ 0.25 ],
         # 'attn_bias_combo': [ x / 100 for x in range(200, 610, 25) ],
         # 'attn_bias_sigmoid': [ 0.25, 0.50, 0.75, 1.00, 2.00, 4.00, 6.00, 10.00, 15.00, 20.00 ],
         # 'attn_bias_sigmoid': [ 0.75, 1.00, 6.00, 10.00, 15.00, 20.00 ],
@@ -52,11 +53,15 @@ if __name__ == "__main__":
         # ],
         # 'attn_bias_sigmoid': [
         # AttentionBiasType.SIGMOID.value: [
+        #     0.25, 0.25, 0.25, 0.25, 0.25, 0.25,
             # 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25,
             # 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25,
-            # 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25,
-            # 0.00, 0.00, 0.00,
         # ],
+        AttentionBiasType.COMBO.value: [
+            # 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25,
+        #     0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25,
+            0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25,
+        ],
         # AttentionBiasType.COMBO.value: [
             # 0.00, 0.00, 0.00,
             # 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00,
@@ -80,9 +85,9 @@ if __name__ == "__main__":
             # 6.00, 6.00, 6.00,
             # 8.00, 8.00, 8.00,
         # ],
-        AttentionBiasType.PATCH_COMBO.value: [
-            1.00,
-        ]
+        # AttentionBiasType.PATCH_COMBO.value: [
+        #     1.00,
+        # ],
         # 'attn_bias_sigmoid': [ x / 100 for x in range(200, 610, 25) ],
         # 'attn_bias_sigmoid': [ 0.00, 0.10, 0.25, 0.50, 0.75, 1.00, 2.00, 4.00, 6.00, 10.00, 15.00, 20.00 ],
         # 'attn_bias_combo':   [ 0.00, 0.10, 0.25, 0.50, 0.75, 1.00, 2.00, 4.00, 6.00, 10.00, 15.00, 20.00 ],
@@ -91,7 +96,8 @@ if __name__ == "__main__":
     # set the number of epoch counts for each training run
     # epoch_counts: list[int] = [ 1, 5, 20 ]
     # epoch_counts: list[int] = [ 1 ]
-    epoch_counts: list[int] = [ 2 ]
+    # epoch_counts: list[int] = [ 50 ]
+    epoch_counts: list[int] = [ 250 ]
     # epoch_counts: list[int] = [ 150 ]
 
     # 200 epochs * 2 bias types * 6 attention bias strengths * 8s/epoch == 9600s == 160m == 2h40m
@@ -245,6 +251,4 @@ if __name__ == "__main__":
 
     with open(results_batch_filepath, 'w') as f:
         json.dump(results, f)
-
-
 

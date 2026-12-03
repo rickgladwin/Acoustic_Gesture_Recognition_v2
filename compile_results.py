@@ -1,9 +1,11 @@
 # retrieves and parses results files, generates results plots
 import json
+from enum import Enum
 from pathlib import Path
 
 import numpy as np
 from matplotlib import pyplot as plt
+from tabulate import tabulate
 
 from run_training_sequence import AttentionBiasType
 
@@ -422,6 +424,7 @@ def plot_250_epochs_histogram() -> None:
         Path("results/batches/batch_20260909_050054.json"),
         Path("results/batches/batch_20260910_071618.json"),
         Path("results/batches/batch_20260910_135057.json"),
+        Path("results/batches/batch_20261202_235740.json"),
     ]
 
     batch_results_filepaths_combo_250: list[Path] = [
@@ -429,6 +432,20 @@ def plot_250_epochs_histogram() -> None:
         Path("results/batches/batch_20260909_050054.json"),
         Path("results/batches/batch_20260910_071618.json"),
         Path("results/batches/batch_20260910_135057.json"),
+        Path("results/batches/batch_20261202_235740.json"),
+    ]
+    
+    metrics_results_filepaths_sigmoid_0p25_250: list[Path] = [
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_172014.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_164653.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_161351.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_150834.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_143518.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_140231.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_110521.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_103236.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_100012.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_002939.json"),
     ]
 
     test_configurations: list[dict[str, AttentionBiasType | float | list[Path]]] = [
@@ -436,36 +453,53 @@ def plot_250_epochs_histogram() -> None:
             "bias_type": AttentionBiasType.SIGMOID,
             "bias_strength": 0.0,
             "batch_filepaths": batch_results_filepaths_sigmoid_250,
+            "use_metrics_filepaths": False,
         },
         {
             "bias_type": AttentionBiasType.SIGMOID,
             "bias_strength": 0.25,
-            "batch_filepaths": batch_results_filepaths_sigmoid_250
+            "batch_filepaths": metrics_results_filepaths_sigmoid_0p25_250,
+            "use_metrics_filepaths": True,
         },
-        {
-            "bias_type": AttentionBiasType.COMBO,
-            "bias_strength": 0.25,
-            "batch_filepaths": batch_results_filepaths_combo_250
-        },
+        # {
+        #     "bias_type": AttentionBiasType.COMBO,
+        #     "bias_strength": 0.25,
+        #     "batch_filepaths": batch_results_filepaths_combo_250,
+        #     "use_metrics_filepaths": False,
+        # },
         {
             "bias_type": AttentionBiasType.SIGMOID,
             "bias_strength": 4.00,
-            "batch_filepaths": batch_results_filepaths_sigmoid_250
+            "batch_filepaths": batch_results_filepaths_sigmoid_250,
+            "use_metrics_filepaths": False,
         },
         {
             "bias_type": AttentionBiasType.COMBO,
             "bias_strength": 4.00,
-            "batch_filepaths": batch_results_filepaths_combo_250
+            "batch_filepaths": batch_results_filepaths_combo_250,
+            "use_metrics_filepaths": False,
         },
     ]
 
     datasets: list[list[float]] = []
 
+    # for test_config in test_configurations:
+    #     test_accuracies: list[float] = []
+    #     for filepath in test_config["batch_filepaths"]:
+    #         batch_json: dict[str, object] = get_batch_results(filepath)
+    #         test_accuracies.extend(get_test_accuracies(batch_json, test_config["bias_type"], float(test_config["bias_strength"])))
+    #     print(f'{test_config["bias_type"]} strength {test_config["bias_strength"]} accuracies count: {len(test_accuracies)}')
+    #     if len(test_accuracies) > 0:
+    #         datasets.append(test_accuracies)
+    # 
     for test_config in test_configurations:
         test_accuracies: list[float] = []
-        for filepath in test_config["batch_filepaths"]:
-            batch_json: dict[str, object] = get_batch_results(filepath)
-            test_accuracies.extend(get_test_accuracies(batch_json, test_config["bias_type"], float(test_config["bias_strength"])))
+        if not test_config["use_metrics_filepaths"]:
+            for filepath in test_config["batch_filepaths"]:
+                batch_json: dict[str, object] = get_batch_results(filepath)
+                test_accuracies.extend(get_test_accuracies(batch_json, test_config["bias_type"], float(test_config["bias_strength"])))
+        else:
+            test_accuracies = get_metrics_accuracies(test_config["batch_filepaths"])
         print(f'{test_config["bias_type"]} strength {test_config["bias_strength"]} accuracies count: {len(test_accuracies)}')
         if len(test_accuracies) > 0:
             datasets.append(test_accuracies)
@@ -492,7 +526,7 @@ def plot_250_epochs_histogram() -> None:
 
     hist_colors = [
         chart_colors["bright_lime"],
-        # chart_colors["deep_blue"],
+        chart_colors["deep_blue"],
         # chart_colors["mid_pink"],
         chart_colors["dim_orange"],
         chart_colors["midnight_green"],
@@ -500,7 +534,7 @@ def plot_250_epochs_histogram() -> None:
     
     config_labels = [
         "0.00 strength (no bias)",
-        # "0.25 strength sigmoid bias",
+        "0.25 strength sigmoid bias",
         # "0.25 strength combo bias",
         "4.00 strength sigmoid bias",
         "4.00 strength combo bias",
@@ -545,11 +579,241 @@ def plot_250_epochs_histogram() -> None:
 # TODO: add summary metrics tables for all epochs counts (piggyback on histogram functions for now)
 # TODO: (maybe) do batch runs for 250 epochs, 0.25 strength?
 
+def generate_50_epochs_tables() -> None:
+    # get result metrics for 50 epochs
+    config_labels: list[str] = [
+        "0.00 strength (no bias)",
+        "0.25 strength sigmoid bias",
+        "0.25 strength combo bias",
+        "4.00 strength sigmoid bias",
+        "4.00 strength combo bias",
+    ]
 
-def generate_summary_metrics_table() -> None:
+
+    metrics_results_filepaths_sigmoid_50_0p25: list[Path] = []
+    
+    
     pass
 
+def generate_150_epochs_tables() -> None:
+    config_labels: list[str] = [
+        # "0.00 strength (no bias)",
+        "0.25 strength sigmoid bias",
+        # "0.25 strength combo bias",
+        "4.00 strength sigmoid bias",
+        # "4.00 strength combo bias",
+    ]
+
+    metrics_results_filepaths_sigmoid_150_0p25: list[Path] = [
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260907_145648.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260828_201049.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260828_203023.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260828_205009.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260907_100300.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260907_102253.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260907_104305.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260907_110215.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260907_112134.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260907_114058.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260907_120038.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260907_123912.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260907_125833.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260907_131802.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260907_133748.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260907_135726.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260907_141708.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260907_143701.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260907_151631.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260907_153603.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260907_155543.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260907_161523.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260907_163457.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260907_165438.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260907_171412.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260907_173352.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260907_175336.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260907_181318.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260907_183254.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260907_185238.json"),
+    ]
+
+    metrics_results_filepaths_sigmoid_150_4p0: list[Path] = [
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_104439.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_102444.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_100452.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_094506.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_092517.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_090531.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_084541.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_082554.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_080619.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_074638.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_070719.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_064738.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_062754.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_060811.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_054831.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_052849.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_050912.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_044936.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_043000.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_041033.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_035054.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_033117.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_031147.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_025226.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_023308.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_021337.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_015401.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_013427.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_011452.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_150_epochs_20260912_072700.json"),
+    ]
+
+    test_configurations: list[dict[str, AttentionBiasType | float | list[Path]]] = [
+        # {
+        #     "bias_type": AttentionBiasType.SIGMOID,
+        #     "bias_strength": 0.0,
+        #     "batch_filepaths": batch_results_filepaths_sigmoid_150,
+        #     "use_metrics_filepaths": False,
+        # },
+        {
+            "bias_type": AttentionBiasType.SIGMOID,
+            "bias_strength": 0.25,
+            "batch_filepaths": metrics_results_filepaths_sigmoid_150_4p0,
+            "use_metrics_filepaths": True,
+        },
+        # {
+        #     "bias_type": AttentionBiasType.COMBO,
+        #     "bias_strength": 0.25,
+        #     "batch_filepaths": batch_results_filepaths_combo_150,
+        #     "use_metrics_filepaths": False,
+        # },
+        {
+            "bias_type": AttentionBiasType.SIGMOID,
+            "bias_strength": 4.00,
+            "batch_filepaths": metrics_results_filepaths_sigmoid_150_0p25,
+            "use_metrics_filepaths": True,
+        },
+        # {
+        #     "bias_type": AttentionBiasType.COMBO,
+        #     "bias_strength": 4.00,
+        #     "batch_filepaths": batch_results_filepaths_combo_150,
+        #     "use_metrics_filepaths": False,
+        # },
+    ]
+
+    datasets: list[dict[SummaryMetric, list[float]]] = []
+
+    for test_config in test_configurations:
+        metrics_values: dict[SummaryMetric, list[float]] = {}
+        for metric in SummaryMetric:
+            metrics_values[metric] = []
+            for filepath in test_config["batch_filepaths"]:
+                metrics_json: dict[str, object] = get_metrics_results(filepath)
+                # relevant data:
+                # { ...
+                # "metrics": {
+                #     "accuracy": 0.085,
+                #     "precision_macro": 0.09028937117417919,
+                #     "recall_macro": 0.085,
+                #     "f1_macro": 0.016108240933764364
+                #   },
+                # ...}
+                metrics_values[metric].extend(get_metrics_results(batch_json, metric))
+        test_accuracies: list[float] = []
+        test_accuracies = get_metrics_accuracies(test_config["batch_filepaths"])
+        print(f'{test_config["bias_type"]} strength {test_config["bias_strength"]} accuracies count: {len(test_accuracies)}')
+        if len(test_accuracies) > 0:
+            datasets.append(test_accuracies)
+
+
+
+pass
+
+class SummaryMetric(Enum):
+    ACCURACY = 'accuracy'
+    PRECISION = 'precision'
+    RECALL = 'recall'
+    F1 = 'F1'
+
+summaryMetricToMetricsKey: dict[SummaryMetric, str] = {
+    SummaryMetric.ACCURACY: 'accuracy',
+    SummaryMetric.PRECISION: 'precision_macro',
+    SummaryMetric.RECALL: 'recall_macro',
+    SummaryMetric.F1: 'f1_macro',
+}
+
+def generate_summary_metrics_table(datasets: list[dict[SummaryMetric, list[float]]], dataset_labels: list[str], title: str|None = None) -> str:
+    """
+    Generates summary metrics table (precision, recall, F1, etc.) for the given datasets
+    :param datasets: list of dictionaries of data, one key per summary metric
+    :param dataset_labels: list of strings representing the labels for the datasets (leftmost column)
+    """
+    if len(datasets) != len(dataset_labels):
+        raise ValueError("Datasets and dataset labels must have the same length")
+    # datasets example:
+    # [
+    #     {
+    #         SummaryMetric.ACCURACY: [0.5, 0.65, 0.7],
+    #         SummaryMetric.PRECISION: [0.5, 0.6, 0.7],
+    #         SummaryMetric.RECALL: [0.55, 0.6, 0.7],
+    #         SummaryMetric.F1: [0.5, 0.6, 0.7],
+    #     },
+    #     {
+    #         SummaryMetric.ACCURACY: [0.5, 0.9, 0.7],
+    #         SummaryMetric.PRECISION: [0.3, 0.6, 0.7],
+    #         SummaryMetric.RECALL: [0.5, 0.6, 0.7],
+    #         SummaryMetric.F1: [0.4, 0.6, 0.7],
+    #     }
+    # ] 
+    table_data: list[list[str|float]] = []
+    # build table header
+    header_row: list[str] = ["configuration"] + [key.value for key in datasets[0].keys()]
+    table_data.append(header_row)
+    # build table body
+    for dataset, label in zip(datasets, dataset_labels):
+        row: list[str|float] = [label]
+        for metric in dataset.keys():
+            # row.append(f'{np.mean(dataset[metric]):.4f}')
+            row.append(np.mean(dataset[metric]))
+        table_data.append(row)
+    # print table
+    # print(tabulate(table_data, headers="firstrow", tablefmt="fancy_grid"))
+    # table_rows, column_widths = tabulate(table_data)
+    latex_table = tabulate(table_data, headers="firstrow", tablefmt="latex", floatfmt=".4f")
+    # for table_row in table_rows:
+    #     print(table_row)
+    return latex_table
+
 if __name__ == "__main__":
-    plot_50_epochs_histogram()
-    plot_150_epochs_histogram()
+    # plot_50_epochs_histogram()
+    # plot_150_epochs_histogram()
     plot_250_epochs_histogram()
+    # dummy datasets:
+    test_datasets: list[dict[SummaryMetric, list[float]]] = [
+        {
+            SummaryMetric.ACCURACY: [0.5, 0.65, 0.7],
+            SummaryMetric.PRECISION: [0.5, 0.6, 0.7],
+            SummaryMetric.RECALL: [0.55, 0.6, 0.7],
+            SummaryMetric.F1: [0.2, 0.3, 0.22],
+        },
+        {
+            SummaryMetric.ACCURACY: [0.5, 0.9, 0.7],
+            SummaryMetric.PRECISION: [0.3, 0.6, 0.7],
+            SummaryMetric.RECALL: [0.5, 0.6, 0.7],
+            SummaryMetric.F1: [0.4, 0.6, 0.7],
+        },
+        {
+            SummaryMetric.ACCURACY: [0.98, 0.9, 0.89],
+            SummaryMetric.PRECISION: [0.78, 0.84, 0.92],
+            SummaryMetric.RECALL: [0.83, 0.87, 0.90],
+            SummaryMetric.F1: [0.94, 0.93, 0.97],
+        }
+    ] 
+    # test_datasets: list[dict[SummaryMetric, list[float]]] = []
+    # for metric in SummaryMetric:
+    #     test_datasets.append({metric: np.random.rand(3).tolist()})
+    print_table = generate_summary_metrics_table(test_datasets, ["strength 0.25 sigmoid bias", "strength 0.25 combo bias", "strength 4.00 sigmoid bias"])
+    print(print_table)
+    # generate_50_epochs_tables()
