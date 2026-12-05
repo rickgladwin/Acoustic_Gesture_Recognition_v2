@@ -675,7 +675,7 @@ def generate_50_epochs_tables() -> None:
     
     pass
 
-def generate_150_epochs_performance_tables() -> None:
+def generate_150_epochs_results_tables() -> None:
     config_labels: list[str] = [
         "0.00 strength (no bias)",
         "0.25 strength sigmoid bias",
@@ -910,10 +910,32 @@ def generate_150_epochs_performance_tables() -> None:
         print(f'datasets:')
         # print(datasets)
         print(f'{test_config["bias_type"]} strength {test_config["bias_strength"]} count: {len(metrics_values[PerformanceMetric.ACCURACY])}')
+    
+    print("----")
         
-    latex_table = generate_performance_metrics_table(datasets, config_labels, caption="Performance metrics (average over 30 trials) for test runs with 150 epochs", label="tab:performance-metrics-150-epochs")
+    latex_table = generate_performance_metrics_table(
+        datasets, 
+        config_labels, 
+        caption="Performance metrics (average over 30 trials) for test runs with 150 epochs, with and without bias", 
+        label="tab:performance-metrics-150-epochs"
+    )
     print(latex_table)
-
+    
+    print("----")
+   
+    for target_metric in PerformanceMetric:
+        
+        latex_summary_table = generate_summary_metrics_table(
+            datasets, 
+            config_labels,
+            # e.g. target_performance_metric=PerformanceMetric.ACCURACY,
+            target_performance_metric=target_metric,
+            caption=f"{target_metric.value.capitalize()} summary metrics (avg. over 30 trials) for test runs with 150 epochs, with and without bias",
+            label=f"tab:summary-metrics-{target_metric.value}-150"
+        )
+        print(latex_summary_table)
+        
+        print("----")
 
 class PerformanceMetric(Enum):
     ACCURACY = 'accuracy'
@@ -1240,4 +1262,4 @@ if __name__ == "__main__":
     # NOTE: mean for sigmoid 4.00, combo 4.00 match. combo 0.25 does not.
     # review calculations in spreadsheet as well as those here. Is it possible some of the runs are mislabeled?
     
-    # generate_150_epochs_performance_tables()
+    generate_150_epochs_results_tables()
