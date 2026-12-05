@@ -1,5 +1,6 @@
 # retrieves and parses results files, generates results plots
 import json
+import re
 from enum import Enum
 from pathlib import Path
 
@@ -927,6 +928,12 @@ performanceMetricToMetricsKey: dict[PerformanceMetric, str] = {
     PerformanceMetric.F1: 'f1_macro',
 }
 
+class SummaryMetric(Enum):
+    MEAN = 'mean'
+    MAX = 'max'
+    MIN = 'min'
+    STD = 'std'
+
 def generate_performance_metrics_table(datasets: list[dict[PerformanceMetric, list[float]]], dataset_labels: list[str], caption: str | None = None, label: str | None = None, bold_headers: bool = True) -> str:
     """
     Generates performance metrics table (precision, recall, F1, etc.) for the given datasets
@@ -1043,13 +1050,14 @@ def generate_performance_metrics_table(datasets: list[dict[PerformanceMetric, li
     return latex_table
 
 
-def generate_summary_metrics_table(datasets: list[dict[PerformanceMetric, list[float]]], dataset_labels: list[str],
+def generate_summary_metrics_table(datasets: list[dict[PerformanceMetric, list[float]]], dataset_labels: list[str], target_performance_metric: PerformanceMetric,
                                        caption: str | None = None, label: str | None = None,
                                        bold_headers: bool = True) -> str:
     """
     Generates performance metrics table (precision, recall, F1, etc.) for the given datasets
     :param datasets: list of dictionaries of data, one key per performance metric
     :param dataset_labels: list of strings representing the labels for the datasets (leftmost column)
+    :param target_performance_metric: the performance metric to select from the datasets when calculating summary metrics
     :param caption: optional latex caption for the table, e.g. "Performance metrics (average over all trials) for test runs with 150 epochs"
     :param label: optional latex label for the table, e.g. "tab:performance-metrics-150-epochs"
     :param bold_headers: whether to add bold latex formatting to the table headers
@@ -1081,22 +1089,32 @@ def generate_summary_metrics_table(datasets: list[dict[PerformanceMetric, list[f
     print('----')
     print(f'datasets length: {len(datasets)}')
     print(f'dataset_labels: {dataset_labels}')
+    selected_summary_metrics: list[SummaryMetric] = [SummaryMetric.MEAN, SummaryMetric.MAX, SummaryMetric.MIN, SummaryMetric.STD]
+
+    header_row: list[str] = ["configuration"] + [metric.value for metric in selected_summary_metrics]
+
 
     table_data: list[list[str | float]] = []
     # build table header
-    header_row: list[str] = ["configuration"] + [key.value for key in datasets[0].keys()]
+    header_row: list[str] = ["configuration"] + ["__backslash__makecell[r]__opencurly__" + target_performance_metric.value + "__backslash____backslash__" + metric.value + "__closecurly__" for metric in selected_summary_metrics]
     # if bold_headers:
     #     header_row = ['\\textbf{' + header + '}' for header in header_row]
     table_data.append(header_row)
     # build table body
     for dataset, dataset_label in zip(datasets, dataset_labels):
         row: list[str | float] = [dataset_label]
-        for metric in dataset.keys():
-            # row.append(f'{np.mean(dataset[metric]):.4f}')
-            row.append(np.mean(dataset[metric]))
-            row.append(np.max(dataset[metric]))
-            row.append(np.min(dataset[metric]))
-            row.append(np.std(dataset[metric]))
+        metric_data: list[float] = dataset[target_performance_metric]
+        row.append(np.mean(metric_data))
+        row.append(np.max(metric_data))
+        row.append(np.min(metric_data))
+        row.append(np.std(metric_data))
+        
+        # for metric in dataset.keys():
+        #     # row.append(f'{np.mean(dataset[metric]):.4f}')
+        #     row.append(np.mean(dataset[metric]))
+        #     row.append(np.max(dataset[metric]))
+        #     row.append(np.min(dataset[metric]))
+        #     row.append(np.std(dataset[metric]))
         table_data.append(row)
 
     # TODO: add table styles like this:
@@ -1164,6 +1182,15 @@ def generate_summary_metrics_table(datasets: list[dict[PerformanceMetric, list[f
         latex_table: str = table_top + "\\toprule\n" + table_bottomsplit
 
         # TODO: in table body columns, boldface the highest value in each column
+    
+    # add line breaks to headers
+    latex_table = latex_table.replace("__backslash__", "\\")
+    latex_table = latex_table.replace("__opencurly__", "{")
+    latex_table = latex_table.replace("__closecurly__", "}")
+    
+    # reduce whitespace between columns
+    long_spaces_regex = re.compile(r"\s{3,}")
+    latex_table = long_spaces_regex.sub("   ", latex_table)
 
     return latex_table
 
@@ -1200,11 +1227,17 @@ if __name__ == "__main__":
     print(print_table)
     # generate_50_epochs_tables()
 
-    print_summary_table = generate_summary_metrics_table(test_datasets, ["strength 0.25 sigmoid bias", "strength 0.25 combo bias", "strength 4.00 sigmoid bias"])
+    print_summary_table = generate_summary_metrics_table(
+        test_datasets, 
+        ["strength 0.25 sigmoid bias", "strength 0.25 combo bias", "strength 4.00 sigmoid bias"], 
+        target_performance_metric=PerformanceMetric.ACCURACY,
+        caption="Summary metrics for accuracy for trials with 150 epochs, with and without bias",
+        label="tab:summary-metrics-accuracy-150"
+    )
     print(print_summary_table)
     
     # TODO: reconcile mean accuracy for sigmoid 0.25 150 (which 30 of 33?) etc.
     # NOTE: mean for sigmoid 4.00, combo 4.00 match. combo 0.25 does not.
     # review calculations in spreadsheet as well as those here. Is it possible some of the runs are mislabeled?
     
-    generate_150_epochs_performance_tables()
+    # generate_150_epochs_performance_tables()
