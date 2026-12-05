@@ -59,7 +59,7 @@ def display_plot(attention_object: np.ndarray, attention_object_type: AttentionA
     plt.yticks([x for x in range(attention_object.shape[0])])
     plt.ylabel('patch row')
     plt.imshow(attention_object, cmap=plot_cmap)
-    plt.show()
+    plt.show(block=False)
     
 
 def attention_tensor_from_2d_mask(attention_mask_array: np.ndarray) -> tf.Tensor:
@@ -84,7 +84,7 @@ def attention_tensor_from_2d_mask(attention_mask_array: np.ndarray) -> tf.Tensor
     plt.title("(patches_per_dim\u00B2) x (patches_per_dim\u00B2) attention tensor", wrap=True)
     plt.xticks([16*x for x in range(17)], rotation=90)
     plt.yticks([16*x for x in range(17)])
-    plt.show()
+    plt.show(block=False)
     return attention_tensor
 
 

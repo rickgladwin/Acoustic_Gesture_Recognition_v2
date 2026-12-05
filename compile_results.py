@@ -217,7 +217,7 @@ def plot_50_epochs_histogram() -> None:
     ax0.set_title("Test accuracy histogram for ViT trained for 50 epochs\nwith and without attention bias (n=30)")
 
     fig.tight_layout()
-    plt.show()
+    plt.show(block=False)
 
 
 def plot_150_epochs_histogram() -> None:
@@ -418,7 +418,7 @@ def plot_150_epochs_histogram() -> None:
     ax0.set_title("Test accuracy histogram for ViT trained for 150 epochs\nwith and without attention bias (n=30)")
 
     fig.tight_layout()
-    plt.show()
+    plt.show(block=False)
 
 
 
@@ -437,6 +437,42 @@ def plot_250_epochs_histogram() -> None:
         Path("results/batches/batch_20260910_071618.json"),
         Path("results/batches/batch_20260910_135057.json"),
         Path("results/batches/batch_20261202_235740.json"),
+    ]
+    
+    metrics_results_filepath_sigmoid_4p0_250: list[Path] = [
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_011806.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_004613.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_001415.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_234158.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_231002.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_113753.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_110507.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_103227.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_095934.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_092658.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_085426.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_082150.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_074915.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_071618.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_121103.json"),
+    ]
+    
+    metrics_results_filepaths_combo_4p0_250: list[Path] = [
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_035914.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_032659.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_025448.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_022230.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_015019.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_184700.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_181359.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_174045.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_170736.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_163443.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_160147.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_145558.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_142318.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_135057.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_152854.json"),
     ]
     
     metrics_results_filepaths_combo_0p0_250: list[Path] = [
@@ -511,14 +547,14 @@ def plot_250_epochs_histogram() -> None:
         {
             "bias_type": AttentionBiasType.SIGMOID,
             "bias_strength": 4.00,
-            "batch_filepaths": batch_results_filepaths_sigmoid_4p0_250,
-            "use_metrics_filepaths": False,
+            "batch_filepaths": metrics_results_filepath_sigmoid_4p0_250,
+            "use_metrics_filepaths": True,
         },
         {
             "bias_type": AttentionBiasType.COMBO,
             "bias_strength": 4.00,
-            "batch_filepaths": batch_results_filepaths_combo_4p0_250,
-            "use_metrics_filepaths": False,
+            "batch_filepaths": metrics_results_filepaths_combo_4p0_250,
+            "use_metrics_filepaths": True,
         },
     ]
 
@@ -617,7 +653,7 @@ def plot_250_epochs_histogram() -> None:
     ax0.set_title("Test accuracy histogram for ViT trained for 250 epochs\nwith and without attention bias (n=10)")
 
     fig.tight_layout()
-    plt.show()
+    plt.show(block=False)
 
 # TODO: add summary metrics tables for all epochs counts (piggyback on histogram functions for now)
 # TODO: (maybe) do batch runs for 250 epochs, 0.25 strength?
@@ -970,9 +1006,6 @@ def generate_performance_metrics_table(datasets: list[dict[PerformanceMetric, li
     #  4.00 strength combo bias   &     0.8756 &      0.8991 &   0.8756 & 0.8633 \\
     # \hline
     # \end{tabular}
-    
-    # TODO: append table and caption before and after tabular
-    # TODO: boldface the header row text
     
     # print table
     # print(tabulate(table_data, headers="firstrow", tablefmt="fancy_grid"))

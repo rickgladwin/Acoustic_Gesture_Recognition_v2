@@ -1273,7 +1273,7 @@ def plot_attention_map(model, image, patch_size=32, details: dict|None=None, sav
     print(f"heatmap.dtype: {heatmap.dtype}")
     print(f"(w, h): ({w, h})")
     # plt.imshow(heatmap, cmap="viridis")
-    # plt.show()
+    # plt.show(block=False)
 
     # convert data type for heatmap for compatibility with cv2.resize
     heatmap = heatmap.astype("float32")
@@ -1335,7 +1335,7 @@ def plot_attention_map(model, image, patch_size=32, details: dict|None=None, sav
     print(f"converted heatmap shape: {heatmap.shape}")
     print(f"converted heatmap dtype: {heatmap.dtype}")
     plt.savefig(attention_map_image_filepath, dpi=150, bbox_inches='tight')
-    plt.show()
+    plt.show(block=False)
 
     # 6. Resize heatmap to match original image dimensions using cubic interpolation
     heatmap = cv2.resize(heatmap, (w, h), interpolation=cv2.INTER_CUBIC)
@@ -1343,7 +1343,7 @@ def plot_attention_map(model, image, patch_size=32, details: dict|None=None, sav
     print(f"resized heatmap:")
     plt.title("resized heatmap")
     plt.imshow(heatmap, cmap="inferno")
-    plt.show()
+    plt.show(block=False)
 
     # 7. Normalize heatmap values strictly between 0 and 1 for clean rendering
     heatmap = (heatmap - np.min(heatmap)) / (np.max(heatmap) - np.min(heatmap) + 1e-8)
@@ -1351,7 +1351,7 @@ def plot_attention_map(model, image, patch_size=32, details: dict|None=None, sav
     print(f"normalized heatmap:")
     plt.title("normalized heatmap")
     plt.imshow(heatmap, cmap="inferno")
-    plt.show()
+    plt.show(block=False)
     
     # TEST dummy details
     # details = {
@@ -1479,10 +1479,10 @@ def plot_attention_map(model, image, patch_size=32, details: dict|None=None, sav
         print(f"Saving plot to {plot_filepath}")
         plt.savefig(plot_filepath, dpi=150, bbox_inches='tight')
         # TEST
-        # plt.show()
+        # plt.show(block=False)
         # end TEST
     else:
-        plt.show()
+        plt.show(block=False)
         
 def save_training_history(history, filepath):
     with open(filepath, 'w') as f:
@@ -1768,7 +1768,7 @@ def main(argv=None):
     # plt.figure(figsize=(10, 10))
     # plt.imshow(test_image_tensor, cmap="gray")
     # plt.tight_layout()
-    # plt.show()
+    # plt.show(block=False)
 
     # exit(0)
 

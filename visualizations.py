@@ -121,7 +121,7 @@ def save_confusion_matrix_png(y_true, y_pred, path, serialized_cm_path: str|None
     if labelled_cm_path:
         fig_cm.savefig(labelled_cm_path, bbox_inches='tight')
     # plt.show(bbox_inches='tight')
-    plt.show()
+    plt.show(block=False)
 
     # print matplotlib confusion matrix
     if False:
@@ -135,7 +135,7 @@ def save_confusion_matrix_png(y_true, y_pred, path, serialized_cm_path: str|None
         ax.set_xticks(np.arange(len(np.unique(y_pred))))
         ax.set_yticks(np.arange(len(np.unique(y_true))))
         fig.tight_layout()
-        plt.show()
+        plt.show(block=False)
         plt.savefig(path, dpi=150, bbox_inches='tight')
         plt.close(fig)
 
@@ -306,7 +306,7 @@ def plot_history_separately(training_history: History, loss_plot_title: str|None
         plt.savefig(plot_filename, dpi=150)
         plt.close(fig)
     else:
-        plt.show()
+        plt.show(block=False)
 
 
 def plot_history_together(training_history: History):
@@ -318,5 +318,5 @@ def plot_history_together(training_history: History):
     plt.grid(True)
     # plt.gca().set_ylim(0, 1) # Optional: clamp y-axis between 0 and 1 for accuracy
     plt.xlabel("Epochs")
-    plt.show()
+    plt.show(block=False)
     
