@@ -135,3 +135,16 @@ The commands and results in this repo were verified on the following machine. Pe
 - Key libs: numpy==1.24.3, tensorflow==2.12.1 (CPU build: `tensorflow-intel`), scikit-learn==1.7.2, matplotlib==3.10.7
 
 > Note: Runs above used the CPU build of TensorFlow on Windows. If you enable CUDA/cuDNN GPU acceleration (not required), training speeds will differ.
+
+## Running training sequences
+A set of ViT training runs, including pre-configured hyperparameters and test parameters, can be triggered using:
+```
+python3.10 run_training_sequence.py
+```
+Number of epochs, bias types and strengths, and some model hyperparameters can be set manually in that file.
+
+## Compiling results
+Some visualizations and result metrics will be generated automatically when a training run completes.
+
+Final result tables and histogram plots can be configured and generated using `compile_results.py`.
+
