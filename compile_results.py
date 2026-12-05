@@ -866,12 +866,12 @@ def generate_150_epochs_performance_tables() -> None:
                 # ...}
                 metrics_values[metric].append(metrics_json["metrics"][performanceMetricToMetricsKey[metric]])
         print(f'adding metrics_values for {test_config["bias_type"]} strength {test_config["bias_strength"]} to datasets')
-        print(f'{metrics_values}')
+        # print(f'{metrics_values}')
         datasets.append(metrics_values)
         # test_accuracies: list[float] = []
         # test_accuracies = get_metrics_accuracies(test_config["batch_filepaths"])
         print(f'datasets:')
-        print(datasets)
+        # print(datasets)
         print(f'{test_config["bias_type"]} strength {test_config["bias_strength"]} count: {len(metrics_values[PerformanceMetric.ACCURACY])}')
         
     latex_table = generate_performance_metrics_table(datasets, config_labels, caption="Performance metrics (average over 30 trials) for test runs with 150 epochs", label="tab:performance-metrics-150-epochs")
@@ -918,11 +918,11 @@ def generate_performance_metrics_table(datasets: list[dict[PerformanceMetric, li
     #     }
     # ]
     print(f'generating summary metrics table for datasets:')
-    for dataset in datasets:
-        print(f'dataset: {dataset}')
+    # for dataset in datasets:
+    #     print(f'dataset: {dataset}')
         
     print('----')
-    print(datasets)
+    # print(datasets)
     print('----')
     print(f'datasets length: {len(datasets)}')
     print(f'dataset_labels: {dataset_labels}')
@@ -999,7 +999,7 @@ def generate_performance_metrics_table(datasets: list[dict[PerformanceMetric, li
         header_row_elements: list[str] = header_row.replace("\\", "").split("&")
         header_row_nonewline: list[str] = [element.replace("\n", "") for element in header_row_elements]
         bold_header_row_elements: list[str] = [f"\\textbf{{{element.strip()}}}" for element in header_row_nonewline]
-        bold_header_row: str = " & ".join(bold_header_row_elements) + "\\\\\n"
+        bold_header_row: str = " & ".join(bold_header_row_elements) + " \\\\\n"
         table_bottomsplit = table_bottomsplit.replace(header_row, bold_header_row)
         
         # latex_table: str = table_top + "\n\\toprule\n" + bold_header_row + "\n\\midrule\n" + table_bottom
@@ -1009,6 +1009,132 @@ def generate_performance_metrics_table(datasets: list[dict[PerformanceMetric, li
         
     return latex_table
 
+
+def generate_summary_metrics_table(datasets: list[dict[PerformanceMetric, list[float]]], dataset_labels: list[str],
+                                       caption: str | None = None, label: str | None = None,
+                                       bold_headers: bool = True) -> str:
+    """
+    Generates performance metrics table (precision, recall, F1, etc.) for the given datasets
+    :param datasets: list of dictionaries of data, one key per performance metric
+    :param dataset_labels: list of strings representing the labels for the datasets (leftmost column)
+    :param caption: optional latex caption for the table, e.g. "Performance metrics (average over all trials) for test runs with 150 epochs"
+    :param label: optional latex label for the table, e.g. "tab:performance-metrics-150-epochs"
+    :param bold_headers: whether to add bold latex formatting to the table headers
+    """
+    if len(datasets) != len(dataset_labels):
+        raise ValueError(
+            f"Datasets (length {len(datasets)}) and dataset labels (length {len(dataset_labels)}) must have the same length")
+    # datasets example:
+    # [
+    #     {
+    #         SummaryMetric.ACCURACY: [0.5, 0.65, 0.7],
+    #         SummaryMetric.PRECISION: [0.5, 0.6, 0.7],
+    #         SummaryMetric.RECALL: [0.55, 0.6, 0.7],
+    #         SummaryMetric.F1: [0.5, 0.6, 0.7],
+    #     },
+    #     {
+    #         SummaryMetric.ACCURACY: [0.5, 0.9, 0.7],
+    #         SummaryMetric.PRECISION: [0.3, 0.6, 0.7],
+    #         SummaryMetric.RECALL: [0.5, 0.6, 0.7],
+    #         SummaryMetric.F1: [0.4, 0.6, 0.7],
+    #     }
+    # ]
+    print(f'generating summary metrics table for datasets:')
+    # for dataset in datasets:
+    #     print(f'dataset: {dataset}')
+
+    print('----')
+    # print(datasets)
+    print('----')
+    print(f'datasets length: {len(datasets)}')
+    print(f'dataset_labels: {dataset_labels}')
+
+    table_data: list[list[str | float]] = []
+    # build table header
+    header_row: list[str] = ["configuration"] + [key.value for key in datasets[0].keys()]
+    # if bold_headers:
+    #     header_row = ['\\textbf{' + header + '}' for header in header_row]
+    table_data.append(header_row)
+    # build table body
+    for dataset, dataset_label in zip(datasets, dataset_labels):
+        row: list[str | float] = [dataset_label]
+        for metric in dataset.keys():
+            # row.append(f'{np.mean(dataset[metric]):.4f}')
+            row.append(np.mean(dataset[metric]))
+            row.append(np.max(dataset[metric]))
+            row.append(np.min(dataset[metric]))
+            row.append(np.std(dataset[metric]))
+        table_data.append(row)
+
+    # TODO: add table styles like this:
+    # \begin{table}[H]
+    # \centering
+    # \begin{tabular}{@{}ll@{}}
+    # \toprule
+    # {\textbf{statistic}} & {\textbf{value}} \\
+    # \midrule
+    # {mean}               & {0.8514}         \\
+    # {standard deviation} & {0.0464}         \\
+    # {min}                & {0.7717}         \\
+    # {max}                & {0.9525}         \\
+    # \bottomrule
+    # \end{tabular}
+    # \caption{Summary statistics for the accuracy scores of a set of 30 vision transformers trained for 50 epochs with a sigmoid attention bias map with high weight}
+    # \label{tab:50-epochs-summary-statistics}
+    # \end{table}
+
+    # default prints like this:
+
+    # \begin{tabular}{lrrrr}
+    # \hline
+    #  configuration              &   accuracy &   precision &   recall &     F1 \\
+    # \hline
+    #  0.25 strength sigmoid bias &     0.7403 &      0.7536 &   0.7403 & 0.7140 \\
+    #  0.25 strength combo bias   &     0.8370 &      0.8614 &   0.8370 & 0.8188 \\
+    #  4.00 strength sigmoid bias &     0.9014 &      0.9330 &   0.9014 & 0.8916 \\
+    #  4.00 strength combo bias   &     0.8756 &      0.8991 &   0.8756 & 0.8633 \\
+    # \hline
+    # \end{tabular}
+
+    # TODO: append table and caption before and after tabular
+    # TODO: boldface the header row text
+
+    # print table
+    # print(tabulate(table_data, headers="firstrow", tablefmt="fancy_grid"))
+    # table_rows, column_widths = tabulate(table_data)
+    # latex_table = tabulate(table_data, headers="firstrow", tablefmt="latex", floatfmt=".4f")
+    latex_table: str = "\\begin{table}[H]\n\\centering\n"
+    latex_table: str = latex_table + tabulate(table_data, headers="firstrow", tablefmt="latex_booktabs", floatfmt=".4f")
+    if caption is not None:
+        latex_table: str = latex_table + f"\n\\caption{{{caption}}}"
+    if label is not None:
+        latex_table: str = latex_table + f"\n\\label{{{label}}}"
+    latex_table: str = latex_table + "\n\\end{table}"
+    # for table_row in table_rows:
+    #     print(table_row)
+    if bold_headers:
+        toprule_split: str = latex_table.split("\\toprule")
+        table_top: str = toprule_split[0]
+        # remove the first newline before the first header text
+        table_bottomsplit: str = toprule_split[1].replace("\n", "", 1)
+        bottomrule_split: str = table_bottomsplit.split("\\midrule")
+        header_row: str = bottomrule_split[0]
+        table_bottom: str = bottomrule_split[1]
+
+        header_row_elements: list[str] = header_row.replace("\\", "").split("&")
+        header_row_nonewline: list[str] = [element.replace("\n", "") for element in header_row_elements]
+        bold_header_row_elements: list[str] = [f"\\textbf{{{element.strip()}}}" for element in header_row_nonewline]
+        bold_header_row: str = " & ".join(bold_header_row_elements) + " \\\\\n"
+        table_bottomsplit = table_bottomsplit.replace(header_row, bold_header_row)
+
+        # latex_table: str = table_top + "\n\\toprule\n" + bold_header_row + "\n\\midrule\n" + table_bottom
+        latex_table: str = table_top + "\\toprule\n" + table_bottomsplit
+
+        # TODO: in table body columns, boldface the highest value in each column
+
+    return latex_table
+
+
 if __name__ == "__main__":
     # plot_50_epochs_histogram()
     # plot_150_epochs_histogram()
@@ -1016,22 +1142,22 @@ if __name__ == "__main__":
     # dummy datasets:
     test_datasets: list[dict[PerformanceMetric, list[float]]] = [
         {
-            PerformanceMetric.ACCURACY: [0.5, 0.65, 0.7],
-            PerformanceMetric.PRECISION: [0.5, 0.6, 0.7],
-            PerformanceMetric.RECALL: [0.55, 0.6, 0.7],
-            PerformanceMetric.F1: [0.2, 0.3, 0.22],
+            PerformanceMetric.ACCURACY: [0.5, 0.65, 0.7, 0.75, 0.68],
+            # PerformanceMetric.PRECISION: [0.5, 0.6, 0.7],
+            # PerformanceMetric.RECALL: [0.55, 0.6, 0.7],
+            # PerformanceMetric.F1: [0.2, 0.3, 0.22],
         },
         {
-            PerformanceMetric.ACCURACY: [0.5, 0.9, 0.7],
-            PerformanceMetric.PRECISION: [0.3, 0.6, 0.7],
-            PerformanceMetric.RECALL: [0.5, 0.6, 0.7],
-            PerformanceMetric.F1: [0.4, 0.6, 0.7],
+            PerformanceMetric.ACCURACY: [0.5, 0.9, 0.7, 0.55, 0.62],
+            # PerformanceMetric.PRECISION: [0.3, 0.6, 0.7],
+            # PerformanceMetric.RECALL: [0.5, 0.6, 0.7],
+            # PerformanceMetric.F1: [0.4, 0.6, 0.7],
         },
         {
-            PerformanceMetric.ACCURACY: [0.98, 0.9, 0.89],
-            PerformanceMetric.PRECISION: [0.78, 0.84, 0.92],
-            PerformanceMetric.RECALL: [0.83, 0.87, 0.90],
-            PerformanceMetric.F1: [0.94, 0.93, 0.97],
+            PerformanceMetric.ACCURACY: [0.98, 0.9, 0.89, 0.87, 0.92],
+            # PerformanceMetric.PRECISION: [0.78, 0.84, 0.92],
+            # PerformanceMetric.RECALL: [0.83, 0.87, 0.90],
+            # PerformanceMetric.F1: [0.94, 0.93, 0.97],
         }
     ] 
     # test_datasets: list[dict[SummaryMetric, list[float]]] = []
@@ -1040,6 +1166,9 @@ if __name__ == "__main__":
     print_table = generate_performance_metrics_table(test_datasets, ["strength 0.25 sigmoid bias", "strength 0.25 combo bias", "strength 4.00 sigmoid bias"])
     print(print_table)
     # generate_50_epochs_tables()
+
+    print_summary_table = generate_summary_metrics_table(test_datasets, ["strength 0.25 sigmoid bias", "strength 0.25 combo bias", "strength 4.00 sigmoid bias"])
+    print(print_summary_table)
     
     # TODO: reconcile mean accuracy for sigmoid 0.25 150 (which 30 of 33?) etc.
     # NOTE: mean for sigmoid 4.00, combo 4.00 match. combo 0.25 does not.
