@@ -778,7 +778,7 @@ def plot_250_epochs_histogram() -> None:
 # TODO: (maybe) do batch runs for 250 epochs, 0.25 strength?
 
 
-def generate_50_epochs_results_tables() -> None:
+def generate_50_epochs_results_tables(verbose: bool = False) -> None:
 
     metrics_results_filepaths_sigmoid_50_0p0: list[Path] = [
         Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_225603.json"),
@@ -1025,10 +1025,12 @@ def generate_50_epochs_results_tables() -> None:
         caption="Performance metrics (average over 30 trials) for test runs with 50 epochs, with and without bias",
         label="tab:performance-metrics-50-epochs"
     )
+    print('performance metrics latex_table for 50 epochs:')
+    print("\n")
     print(latex_table)
 
-    # print("----")
-    print("\n")
+    print("----") if verbose else None
+    print("\n\n")
 
     for target_metric in PerformanceMetric:
 
@@ -1042,11 +1044,11 @@ def generate_50_epochs_results_tables() -> None:
         )
         print(latex_summary_table)
 
-        # print("----")
-        print("\n")
+        print("----") if verbose else None
+        print("\n\n")
 
 
-def generate_150_epochs_results_tables() -> None:
+def generate_150_epochs_results_tables(verbose: bool = False) -> None:
     config_labels: list[str] = [
         "0.00 strength (no bias)",
         "0.25 strength sigmoid bias",
@@ -1091,10 +1093,10 @@ def generate_150_epochs_results_tables() -> None:
     datasets: list[dict[PerformanceMetric, list[float]]] = []
 
     for test_config in test_configurations:
-        print(f'adding test_config for {test_config["bias_type"]} strength {test_config["bias_strength"]}')
+        print(f'adding test_config for {test_config["bias_type"]} strength {test_config["bias_strength"]}') if verbose else None
         metrics_values: dict[PerformanceMetric, list[float]] = {}
         for metric in PerformanceMetric:
-            print(f'adding values for {metric.value}')
+            print(f'adding values for {metric.value}') if verbose else None
             metrics_values[metric] = []
             for filepath in test_config["batch_filepaths"]:
                 metrics_json: dict[str, object] = get_metrics_results(filepath)
@@ -1108,16 +1110,16 @@ def generate_150_epochs_results_tables() -> None:
                 #   },
                 # ...}
                 metrics_values[metric].append(metrics_json["metrics"][performanceMetricToMetricsKey[metric]])
-        print(f'adding metrics_values for {test_config["bias_type"]} strength {test_config["bias_strength"]} to datasets')
+        print(f'adding metrics_values for {test_config["bias_type"]} strength {test_config["bias_strength"]} to datasets') if verbose else None
         # print(f'{metrics_values}')
         datasets.append(metrics_values)
         # test_accuracies: list[float] = []
         # test_accuracies = get_metrics_accuracies(test_config["batch_filepaths"])
-        print(f'datasets:')
+        print(f'datasets:') if verbose else None
         # print(datasets)
-        print(f'{test_config["bias_type"]} strength {test_config["bias_strength"]} count: {len(metrics_values[PerformanceMetric.ACCURACY])}')
+        print(f'{test_config["bias_type"]} strength {test_config["bias_strength"]} count: {len(metrics_values[PerformanceMetric.ACCURACY])}') if verbose else None
     
-    print("----")
+    print("----") if verbose else None
         
     latex_table = generate_performance_metrics_table(
         datasets, 
@@ -1126,8 +1128,9 @@ def generate_150_epochs_results_tables() -> None:
         label="tab:performance-metrics-150-epochs"
     )
     print(latex_table)
+    print("\n\n")
     
-    print("----")
+    print("----") if verbose else None
    
     for target_metric in PerformanceMetric:
         
@@ -1139,9 +1142,10 @@ def generate_150_epochs_results_tables() -> None:
             caption=f"{target_metric.value.capitalize()} summary metrics (avg. over 30 trials) for test runs with 150 epochs, with and without bias",
             label=f"tab:summary-metrics-{target_metric.value}-150"
         )
-        # print(latex_summary_table)
+        print(latex_summary_table)
+        print("\n\n")
         
-        print("----")
+        print("----") if verbose else None
 
 class PerformanceMetric(Enum):
     ACCURACY = 'accuracy'
@@ -1250,11 +1254,9 @@ def generate_performance_metrics_table(datasets: list[dict[PerformanceMetric, li
         # latex_table: str = table_top + "\n\\toprule\n" + bold_header_row + "\n\\midrule\n" + table_bottom
         latex_table: str = table_top + "\\toprule\n" + table_bottomsplit
         
-        # TODO: in table body columns, boldface the highest mean value in each column
-        # TODO: in table body columns, boldface the lowest standard deviation value in each column
-    print('@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ performance metrics table')
-    print(latex_table)
-    print('@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ end performance metrics table')
+    print('@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ performance metrics table') if verbose else None
+    print(latex_table) if verbose else None
+    print('@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ end performance metrics table') if verbose else None
     
     ################## begin TEST
 
@@ -1294,10 +1296,10 @@ def generate_performance_metrics_table(datasets: list[dict[PerformanceMetric, li
         # best value for all performance metrics is the highest value
         best_values[metric] = max(metric_values)
 
-    print(f'### best_values:')
+    print(f'### best_values:') if verbose else None
 
     for best_values_key in best_values:
-        print(f"{best_values_key}: {best_values[best_values_key]})")
+        print(f"{best_values_key}: {best_values[best_values_key]})") if verbose else None
 
     # print table
     # latex_table: str = "\\begin{table}[H]\n\\centering\n"
@@ -1325,9 +1327,9 @@ def generate_performance_metrics_table(datasets: list[dict[PerformanceMetric, li
     # 
     #     latex_table: str = table_top + "\\toprule\n" + table_bottomsplit
 
-    print("@@@ latex_table before special character swaps:")
-    print(latex_table)
-    print("@@@\n")
+    print("@@@ latex_table before special character swaps:") if verbose else None
+    print(latex_table) if verbose else None
+    print("@@@\n") if verbose else None
 
     if bold_best_values:
         # for each row
@@ -1337,9 +1339,9 @@ def generate_performance_metrics_table(datasets: list[dict[PerformanceMetric, li
         #    if column value matches the best value, bold it
         midrule_top_split = latex_table.split("\\midrule\n")[0]
         midrule_bottom_split = latex_table.split("\\midrule\n")[1]
-        print(f"\n##### midrule_bottom_split: \n{midrule_bottom_split}\n#####")
+        print(f"\n##### midrule_bottom_split: \n{midrule_bottom_split}\n#####") if verbose else None
         bottomrule_top_split = midrule_bottom_split.split("\\bottomrule\n")[0]
-        print(f"##### bottomrule_top_split: \n{bottomrule_top_split}\n#####")
+        print(f"##### bottomrule_top_split: \n{bottomrule_top_split}\n#####") if verbose else None
         bottomrule_bottom_split = midrule_bottom_split.split("\\bottomrule\n")[1]
 
         for row in bottomrule_top_split.split("\n"):
@@ -1356,41 +1358,37 @@ def generate_performance_metrics_table(datasets: list[dict[PerformanceMetric, li
                 element = row_nonewline[i + 1]
                 best_value_text: str = f'{best_values[performance_metrics_in_dataset[i]]:.4f}'
                 # print(f"-- checking element {element.strip()} for {performance_metrics_in_dataset[i]} best value ({best_values[performance_metrics_in_dataset[i]]})")
-                print(f"-- checking element {element.strip()} for {performance_metrics_in_dataset[i]} best value ({best_value_text})")
+                print(f"-- checking element {element.strip()} for {performance_metrics_in_dataset[i]} best value ({best_value_text})") if verbose else None
                 # if the value in this column is the best value for this column
                 # if element.strip() == best_values[performance_metrics_in_dataset[i]]:
                 if element.strip() == best_value_text:
-                    print(f"FOUND")
+                    print(f"FOUND") if verbose else None
                     row_nonewline[i + 1] = f"__backslash__textbf__opencurly__{element.strip()}__closecurly__"
             bold_row_elements: list[str] = [f"{element.strip()}" for element in row_nonewline]
-            print(f"bold_row_elements: {bold_row_elements}")
+            print(f"bold_row_elements: {bold_row_elements}") if verbose else None
             # bold_row: str = " & ".join(bold_row_elements) + " \\\\"
             bold_row: str = " & ".join(bold_row_elements)
-            print(f"@@ bold_row no end char:\n{bold_row}\n@@")
+            print(f"@@ bold_row no end char:\n{bold_row}\n@@") if verbose else None
             bold_row = bold_row + " __backslash____backslash__"
-            print(f"bold_row: {bold_row}")
+            print(f"bold_row: {bold_row}") if verbose else None
             bottomrule_top_split = bottomrule_top_split.replace(row, bold_row)
-            print(f"$$$$$$$$ bottomrule_top_split: \n{bottomrule_top_split}\n$$$$$$$$")
+            print(f"$$$$$$$$ bottomrule_top_split: \n{bottomrule_top_split}\n$$$$$$$$") if verbose else None
 
         latex_table = f'{midrule_top_split}__backslash__midrule\n{bottomrule_top_split}__backslash__bottomrule\n{bottomrule_bottom_split}'
-        print(f"---------------- latex_table recombined: \n{latex_table}\n------------------")
+        print(f"---------------- latex_table recombined: \n{latex_table}\n------------------") if verbose else None
 
     # add line breaks to headers
     latex_table = latex_table.replace("__backslash__", "\\")
     latex_table = latex_table.replace("__opencurly__", "{")
     latex_table = latex_table.replace("__closecurly__", "}")
 
-    print(f"$$$$ latex_table:\n{latex_table}\n")
+    print(f"$$$$ performance metrics latex_table:\n{latex_table}\n") if verbose else None
 
     # reduce whitespace between columns
     long_spaces_regex = re.compile(r"\s{3,}")
     latex_table = long_spaces_regex.sub("   ", latex_table)
 
-
     ################## end TEST
-    
-    
-        
     return latex_table
 
 
@@ -1436,7 +1434,7 @@ def generate_summary_metrics_table(datasets: list[dict[PerformanceMetric, list[f
     #     print(f'dataset: {dataset}')
 
     print('----') if verbose else None
-    print(datasets)
+    print(datasets) if verbose else None
     print('----') if verbose else None
     print(f'datasets length: {len(datasets)}') if verbose else None
     print(f'dataset_labels: {dataset_labels}') if verbose else None
@@ -1468,9 +1466,9 @@ def generate_summary_metrics_table(datasets: list[dict[PerformanceMetric, list[f
         #     row.append(np.std(dataset[metric]))
         table_data.append(row)
         
-    print(f'$$$ table_data:')
+    print(f'$$$ table_data:') if verbose else None
     for row in table_data:
-        print(row)
+        print(row) if verbose else None
 
     # example table output:
     # 
@@ -1490,8 +1488,6 @@ def generate_summary_metrics_table(datasets: list[dict[PerformanceMetric, list[f
     # \caption{Performance metrics (average over 30 trials) for test runs with 50 epochs, with and without bias}
     # \label{tab:performance-metrics-50-epochs}
     # \end{table}
-    
-    # TODO: boldface highest mean and lowest std in each column
     
     best_values: dict[PerformanceMetric, float] = {}
     for metric in PerformanceMetric:
@@ -1522,15 +1518,17 @@ def generate_summary_metrics_table(datasets: list[dict[PerformanceMetric, list[f
         #   ['4.00 strength sigmoid bias', 0.851361111111111, 0.9525, 0.7716666666666666, 0.04561588992423855],
         #   ['4.00 strength combo bias', 0.7797580645161291, 0.9391666666666667, 0.3525, 0.12939620491787987],
         # ]
+        # TODO: use min for std best value
         metric_values: list[float] = []
         for row_index in range(1, len(table_data)):
             metric_values.append(float(table_data[row_index][metric_index + 1]))
+        print(f'@#@#@# setting best_values[{metric}]')
         best_values[metric] = max(metric_values)
         
-    print(f'### best_values:')
+    print(f'### best_values for summary metrics table:') if verbose else None
     
     for best_values_key in best_values:
-        print(f"{best_values_key}: {best_values[best_values_key]})")
+        print(f"{best_values_key}: {best_values[best_values_key]})") if verbose else None
 
     # print table
     # print(tabulate(table_data, headers="firstrow", tablefmt="fancy_grid"))
@@ -1565,9 +1563,9 @@ def generate_summary_metrics_table(datasets: list[dict[PerformanceMetric, list[f
 
         # TODO: in table body columns, boldface the highest value in each column
     
-    print("@@@ latex_table before special character swaps:")
-    print(latex_table)
-    print("@@@\n")
+    print("@@@ latex_table before special character swaps:") if verbose else None
+    print(latex_table) if verbose else None
+    print("@@@\n") if verbose else None
     
     if bold_best_values:
         # for each row
@@ -1577,9 +1575,9 @@ def generate_summary_metrics_table(datasets: list[dict[PerformanceMetric, list[f
         #    if column value matches the best value, bold it
         midrule_top_split = latex_table.split("\\midrule\n")[0]
         midrule_bottom_split = latex_table.split("\\midrule\n")[1]
-        print(f"\n##### midrule_bottom_split: \n{midrule_bottom_split}\n#####")
+        print(f"\n##### midrule_bottom_split: \n{midrule_bottom_split}\n#####") if verbose else None
         bottomrule_top_split = midrule_bottom_split.split("\\bottomrule\n")[0]
-        print(f"##### bottomrule_top_split: \n{bottomrule_top_split}\n#####")
+        print(f"##### bottomrule_top_split: \n{bottomrule_top_split}\n#####") if verbose else None
         bottomrule_bottom_split = midrule_bottom_split.split("\\bottomrule\n")[1]
         
         for row in bottomrule_top_split.split("\n"):
@@ -1596,33 +1594,31 @@ def generate_summary_metrics_table(datasets: list[dict[PerformanceMetric, list[f
                 element = row_nonewline[i + 1]
                 best_value_text: str = f'{best_values[performance_metrics_in_dataset[i]]:.4f}'
                 # print(f"-- checking element {element.strip()} for {performance_metrics_in_dataset[i]} best value ({best_values[performance_metrics_in_dataset[i]]})")
-                print(f"-- checking element {element.strip()} for {performance_metrics_in_dataset[i]} best value ({best_value_text})")
+                print(f"-- checking element {element.strip()} for {performance_metrics_in_dataset[i]} best value ({best_value_text})") if verbose else None
                 # if the value in this column is the best value for this column
                 # if element.strip() == best_values[performance_metrics_in_dataset[i]]:
                 if element.strip() == best_value_text:
-                    print(f"FOUND")
+                    print(f"FOUND") if verbose else None
                     row_nonewline[i + 1] = f"__backslash__textbf__opencurly__{element.strip()}__closecurly__"
             bold_row_elements: list[str] = [f"{element.strip()}" for element in row_nonewline]
-            print(f"bold_row_elements: {bold_row_elements}")
+            print(f"bold_row_elements: {bold_row_elements}") if verbose else None
             # bold_row: str = " & ".join(bold_row_elements) + " \\\\"
             bold_row: str = " & ".join(bold_row_elements)
-            print(f"@@ bold_row no end char:\n{bold_row}\n@@")
+            print(f"@@ bold_row no end char:\n{bold_row}\n@@") if verbose else None
             bold_row = bold_row + " __backslash____backslash__"
-            print(f"bold_row: {bold_row}")
+            print(f"bold_row: {bold_row}") if verbose else None
             bottomrule_top_split = bottomrule_top_split.replace(row, bold_row)
-            print(f"$$$$$$$$ bottomrule_top_split: \n{bottomrule_top_split}\n$$$$$$$$")
+            print(f"$$$$$$$$ bottomrule_top_split: \n{bottomrule_top_split}\n$$$$$$$$") if verbose else None
             
         latex_table = f'{midrule_top_split}__backslash__midrule\n{bottomrule_top_split}__backslash__bottomrule\n{bottomrule_bottom_split}'
-        print(f"---------------- latex_table recombined: \n{latex_table}\n------------------")
+        print(f"---------------- latex_table recombined: \n{latex_table}\n------------------") if verbose else None
     
-    # TODO: this best_value code works for max values (appropriate for performance metrics tables, but not quite for summary metrics)
-    
-    # add line breaks to headers
+    # replace custom character sequences with LaTeX codes
     latex_table = latex_table.replace("__backslash__", "\\")
     latex_table = latex_table.replace("__opencurly__", "{")
     latex_table = latex_table.replace("__closecurly__", "}")
     
-    print(f"$$$$ latex_table:\n{latex_table}\n")
+    print(f"$$$$ latex_table:\n{latex_table}\n") if verbose else None
     
     # reduce whitespace between columns
     long_spaces_regex = re.compile(r"\s{3,}")
@@ -1632,12 +1628,14 @@ def generate_summary_metrics_table(datasets: list[dict[PerformanceMetric, list[f
 
 
 if __name__ == "__main__":
+    # plot histograms
     # plot_50_epochs_histogram()
     # plot_150_epochs_histogram()
     # plot_250_epochs_histogram()
     
-    # generate_50_epochs_results_tables()
-    generate_150_epochs_results_tables()
+    # plot performance metrics tables and summary tables
+    generate_50_epochs_results_tables(verbose=False)
+    generate_150_epochs_results_tables(verbose=False)
     # generate_250_epochs_results_tables()
     
     # dummy datasets:
