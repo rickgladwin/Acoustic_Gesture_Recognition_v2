@@ -1023,15 +1023,17 @@ def generate_50_epochs_results_tables(verbose: bool = False) -> None:
         datasets,
         config_labels,
         caption="Performance metrics (average over 30 trials) for test runs with 50 epochs, with and without bias",
-        label="tab:performance-metrics-50-epochs"
+        label="tab:performance-metrics-50-epochs",
+        verbose=verbose,
     )
-    print('performance metrics latex_table for 50 epochs:')
+    print('% ---- performance metrics latex_table for 50 epochs ----\n')
     print("\n")
     print(latex_table)
 
     print("----") if verbose else None
     print("\n\n")
 
+    print('% ---- summary metrics latex_table for 50 epochs ----\n')
     for target_metric in PerformanceMetric:
 
         latex_summary_table = generate_summary_metrics_table(
@@ -1040,7 +1042,8 @@ def generate_50_epochs_results_tables(verbose: bool = False) -> None:
             # e.g. target_performance_metric=PerformanceMetric.ACCURACY,
             target_performance_metric=target_metric,
             caption=f"{target_metric.value.capitalize()} summary metrics (avg. over 30 trials) for test runs with 50 epochs, with and without bias",
-            label=f"tab:summary-metrics-{target_metric.value}-50"
+            label=f"tab:summary-metrics-{target_metric.value}-50",
+            verbose=verbose,
         )
         print(latex_summary_table)
 
@@ -1125,12 +1128,17 @@ def generate_150_epochs_results_tables(verbose: bool = False) -> None:
         datasets, 
         config_labels, 
         caption="Performance metrics (average over 30 trials) for test runs with 150 epochs, with and without bias", 
-        label="tab:performance-metrics-150-epochs"
+        label="tab:performance-metrics-150-epochs",
+        verbose=verbose,
     )
+    
+    print('% ---- performance metrics latex_table for 150 epochs ----\n')
     print(latex_table)
     print("\n\n")
     
     print("----") if verbose else None
+    
+    print('% ---- summary metrics latex_table for 150 epochs ----\n')
    
     for target_metric in PerformanceMetric:
         
@@ -1140,7 +1148,8 @@ def generate_150_epochs_results_tables(verbose: bool = False) -> None:
             # e.g. target_performance_metric=PerformanceMetric.ACCURACY,
             target_performance_metric=target_metric,
             caption=f"{target_metric.value.capitalize()} summary metrics (avg. over 30 trials) for test runs with 150 epochs, with and without bias",
-            label=f"tab:summary-metrics-{target_metric.value}-150"
+            label=f"tab:summary-metrics-{target_metric.value}-150",
+            verbose=verbose,
         )
         print(latex_summary_table)
         print("\n\n")
@@ -1452,11 +1461,11 @@ def generate_summary_metrics_table(datasets: list[dict[PerformanceMetric, list[f
     # build table body
     for dataset, dataset_label in zip(datasets, dataset_labels):
         row: list[str | float] = [dataset_label]
-        metric_data: list[float] = dataset[target_performance_metric]
-        row.append(np.mean(metric_data))
-        row.append(np.max(metric_data))
-        row.append(np.min(metric_data))
-        row.append(np.std(metric_data))
+        performance_metric_data: list[float] = dataset[target_performance_metric]
+        row.append(np.mean(performance_metric_data))
+        row.append(np.max(performance_metric_data))
+        row.append(np.min(performance_metric_data))
+        row.append(np.std(performance_metric_data))
         
         # for metric in dataset.keys():
         #     # row.append(f'{np.mean(dataset[metric]):.4f}')
@@ -1489,9 +1498,9 @@ def generate_summary_metrics_table(datasets: list[dict[PerformanceMetric, list[f
     # \label{tab:performance-metrics-50-epochs}
     # \end{table}
     
-    best_values: dict[PerformanceMetric, float] = {}
-    for metric in PerformanceMetric:
-        metric_index = list(PerformanceMetric).index(metric)
+    best_values: dict[SummaryMetric, float] = {}
+    for summary_metric in SummaryMetric:
+        summary_metric_index = list(SummaryMetric).index(summary_metric)
         # performance metric table values are all mean values, so highest is best
         # datasets example:
         # [
@@ -1519,11 +1528,14 @@ def generate_summary_metrics_table(datasets: list[dict[PerformanceMetric, list[f
         #   ['4.00 strength combo bias', 0.7797580645161291, 0.9391666666666667, 0.3525, 0.12939620491787987],
         # ]
         # TODO: use min for std best value
-        metric_values: list[float] = []
+        summary_metric_values: list[float] = []
         for row_index in range(1, len(table_data)):
-            metric_values.append(float(table_data[row_index][metric_index + 1]))
-        print(f'@#@#@# setting best_values[{metric}]')
-        best_values[metric] = max(metric_values)
+            summary_metric_values.append(float(table_data[row_index][summary_metric_index + 1]))
+        print(f'@#@#@# setting best_values[{summary_metric}]') if verbose else None
+        if summary_metric == SummaryMetric.STD:
+            best_values[summary_metric] = min(summary_metric_values)
+        else:
+            best_values[summary_metric] = max(summary_metric_values)
         
     print(f'### best_values for summary metrics table:') if verbose else None
     
@@ -1587,14 +1599,15 @@ def generate_summary_metrics_table(datasets: list[dict[PerformanceMetric, list[f
             row_elements: list[str] = row.replace("\\", "").split("&")
             row_nonewline: list[str] = [element.replace("\n", "") for element in row_elements]
             
-            performance_metrics_in_dataset: list[PerformanceMetric] = [x for i,x in enumerate(datasets[0])]
+            # performance_metrics_in_dataset: list[PerformanceMetric] = [x for i,x in enumerate(datasets[0])]
+            summary_metrics_in_dataset: list[SummaryMetric] = list(SummaryMetric)
             
             for i in range(0, len(row_nonewline) - 1):
                 # skip the first column (the row label)
                 element = row_nonewline[i + 1]
-                best_value_text: str = f'{best_values[performance_metrics_in_dataset[i]]:.4f}'
+                best_value_text: str = f'{best_values[summary_metrics_in_dataset[i]]:.4f}'
                 # print(f"-- checking element {element.strip()} for {performance_metrics_in_dataset[i]} best value ({best_values[performance_metrics_in_dataset[i]]})")
-                print(f"-- checking element {element.strip()} for {performance_metrics_in_dataset[i]} best value ({best_value_text})") if verbose else None
+                print(f"-- checking element {element.strip()} for {summary_metrics_in_dataset[i]} best value ({best_value_text})") if verbose else None
                 # if the value in this column is the best value for this column
                 # if element.strip() == best_values[performance_metrics_in_dataset[i]]:
                 if element.strip() == best_value_text:
