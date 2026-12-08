@@ -121,10 +121,10 @@ config_labels = [
 
 # def get_metrics_files_for_epochs_and_
 
-def plot_50_epochs_histogram() -> None:
+batch_results_filepath_sigmoid_50: Path = Path("results/batches/batch_20260910_194457.json")
+batch_results_filepath_combo_50: Path = Path("results/batches/batch_20260911_095721.json")
 
-    batch_results_filepath_sigmoid_50: Path = Path("results/batches/batch_20260910_194457.json")
-    batch_results_filepath_combo_50: Path = Path("results/batches/batch_20260911_095721.json")
+def plot_50_epochs_histogram() -> None:
 
     test_configurations: list[dict[str, AttentionBiasType | float | Path]] = [
         {
@@ -184,7 +184,7 @@ def plot_50_epochs_histogram() -> None:
 
     y_axis_ticks: list[int] = list(range(0, (frequency_max + 1)))
 
-    fig, ax0 = plt.subplots(nrows=1, ncols=1, figsize=(16, 6), dpi=150)
+    fig, ax0 = plt.subplots(nrows=1, ncols=1, figsize=(12, 4), dpi=150)
     ax0.hist(
         datasets,
         bins=hist_bins,
@@ -215,7 +215,7 @@ def plot_50_epochs_histogram() -> None:
     )
     ax0.set_ylabel("frequency")
     ax0.set_xlabel("final test accuracy interval (width 0.025)")
-    # ax0.set_title("Test accuracy histogram for ViT trained for 50 epochs\nwith and without attention bias (n=30)")
+    ax0.set_title("Test accuracy histogram for ViT trained for 50 epochs\nwith and without attention bias (n=30)")
 
     fig.tight_layout()
     plt.show(block=False)
@@ -490,7 +490,7 @@ def plot_150_epochs_histogram() -> None:
 
     y_axis_ticks: list[int] = list(range(0, (frequency_max + 1)))
 
-    fig, ax0 = plt.subplots(nrows=1, ncols=1, figsize=(16, 6), dpi=150)
+    fig, ax0 = plt.subplots(nrows=1, ncols=1, figsize=(12, 4), dpi=150)
     ax0.hist(
         datasets,
         bins=hist_bins,
@@ -521,7 +521,7 @@ def plot_150_epochs_histogram() -> None:
     )
     ax0.set_ylabel("frequency")
     ax0.set_xlabel("final test accuracy interval (width 0.025)")
-    # ax0.set_title("Test accuracy histogram for ViT trained for 150 epochs\nwith and without attention bias (n=30)")
+    ax0.set_title("Test accuracy histogram for ViT trained for 150 epochs\nwith and without attention bias (n=30)")
 
     fig.tight_layout()
     plt.show(block=False)
@@ -738,7 +738,7 @@ def plot_250_epochs_histogram() -> None:
 
     y_axis_ticks: list[int] = list(range(0, (frequency_max + 1)))
 
-    fig, ax0 = plt.subplots(nrows=1, ncols=1, figsize=(16, 6), dpi=150)
+    fig, ax0 = plt.subplots(nrows=1, ncols=1, figsize=(12, 4), dpi=150)
     ax0.hist(
         datasets,
         bins=hist_bins,
@@ -769,7 +769,7 @@ def plot_250_epochs_histogram() -> None:
         color="gray",
         alpha=0.15
     )
-    # ax0.set_title("Test accuracy histogram for ViT trained for 250 epochs\nwith and without attention bias (n=10)")
+    ax0.set_title("Test accuracy histogram for ViT trained for 250 epochs\nwith and without attention bias (n=15)")
 
     fig.tight_layout()
     plt.show(block=False)
@@ -777,8 +777,209 @@ def plot_250_epochs_histogram() -> None:
 # TODO: add summary metrics tables for all epochs counts (piggyback on histogram functions for now)
 # TODO: (maybe) do batch runs for 250 epochs, 0.25 strength?
 
-def generate_50_epochs_tables() -> None:
-    # get result metrics for 50 epochs
+
+def generate_50_epochs_results_tables() -> None:
+
+    metrics_results_filepaths_sigmoid_50_0p0: list[Path] = [
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_225603.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_224918.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_224238.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_223557.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_222914.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_222233.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_221552.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_220912.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_220235.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_215556.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_214920.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_214243.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_213605.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_212929.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_212251.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_211614.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_210939.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_210302.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_204949.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_204318.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_203644.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_203013.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_202344.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_201713.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_201043.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_200414.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_195751.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_195125.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_194457.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_205626.json"),
+    ]
+
+    metrics_results_filepaths_sigmoid_50_0p25: list[Path] = [
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_023007.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_022254.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_021540.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_020825.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_020110.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_015359.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_014648.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_013938.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_013226.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_012520.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_011811.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_011110.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_010405.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_005700.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_004955.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_004253.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_003544.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_002842.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_002140.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_000737.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_000030.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_235327.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_234616.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_233904.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_233151.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_232438.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_231717.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_230959.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260910_230249.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_001439.json"),
+    ]
+    
+    metrics_results_filepaths_combo_50_0p25: list[Path] = [
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_131833.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_130436.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_125737.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_125034.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_124335.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_123634.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_122934.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_122226.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_121523.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_120817.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_120119.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_115420.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_114720.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_114022.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_113326.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_112629.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_111937.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_111241.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_110548.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_105850.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_105156.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_104500.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_103806.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_103108.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_102413.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_101721.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_101036.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_100358.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_095721.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_131135.json"),
+    ]
+    
+    metrics_results_filepaths_sigmoid_50_4p0: list[Path] = [
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_061039.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_060317.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_055552.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_054828.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_054103.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_052617.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_051856.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_051133.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_050411.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_045649.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_044928.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_044208.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_043448.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_042725.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_042004.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_041243.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_040521.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_035801.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_035042.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_034322.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_033602.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_032845.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_032127.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_031406.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_030645.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_025923.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_025159.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_024439.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_023726.json"),
+        # Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260825_170932.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_053339.json"),
+    ]
+    
+    metrics_results_filepaths_combo_50_4p0: list[Path] = [
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_165325.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_164611.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_163857.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_163144.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_162432.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_161720.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_161004.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_160300.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_155547.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_154833.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_154123.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_153410.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_152705.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_151958.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_151247.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_150536.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_145831.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_145125.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_144417.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_143713.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_143008.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_141548.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_140832.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_140114.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_135406.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_134658.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_133946.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_133235.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_132534.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260825_171623.json"),
+        Path("results/metrics/vit/metrics_vit_subject_4_50_epochs_20260911_142303.json"),
+    ]
+    
+    test_configurations: list[dict[str, AttentionBiasType | float | Path | list[Path]]] = [
+        {
+            "bias_type": AttentionBiasType.SIGMOID,
+            "bias_strength": 0.0,
+            "batch_filepaths": metrics_results_filepaths_sigmoid_50_0p0,
+            "use_metrics_filepaths": True,
+        },
+        {
+            "bias_type": AttentionBiasType.SIGMOID,
+            "bias_strength": 0.25,
+            "batch_filepaths": metrics_results_filepaths_sigmoid_50_0p25,
+            "use_metrics_filepaths": True,
+        },
+        {
+            "bias_type": AttentionBiasType.COMBO,
+            "bias_strength": 0.25,
+            "batch_filepaths": metrics_results_filepaths_combo_50_0p25,
+            "use_metrics_filepaths": True,
+        },
+        {
+            "bias_type": AttentionBiasType.SIGMOID,
+            "bias_strength": 4.00,
+            "batch_filepaths": metrics_results_filepaths_sigmoid_50_4p0,
+            "use_metrics_filepaths": True,
+        },
+        {
+            "bias_type": AttentionBiasType.COMBO,
+            "bias_strength": 4.00,
+            "batch_filepaths": metrics_results_filepaths_combo_50_4p0,
+            "use_metrics_filepaths": True,
+        },
+    ]
+    
     config_labels: list[str] = [
         "0.00 strength (no bias)",
         "0.25 strength sigmoid bias",
@@ -786,12 +987,64 @@ def generate_50_epochs_tables() -> None:
         "4.00 strength sigmoid bias",
         "4.00 strength combo bias",
     ]
-
-
-    metrics_results_filepaths_sigmoid_50_0p25: list[Path] = []
     
-    
-    pass
+    datasets: list[dict[PerformanceMetric, list[float]]] = []
+
+    for test_config in test_configurations:
+        # print(f'adding test_config for {test_config["bias_type"]} strength {test_config["bias_strength"]}')
+        metrics_values: dict[PerformanceMetric, list[float]] = {}
+        for metric in PerformanceMetric:
+            # print(f'adding values for {metric.value}')
+            metrics_values[metric] = []
+            for filepath in test_config["batch_filepaths"]:
+                metrics_json: dict[str, object] = get_metrics_results(filepath)
+                # relevant data in each metrics JSON file:
+                # { ...
+                # "metrics": {
+                #     "accuracy": 0.085,
+                #     "precision_macro": 0.09028937117417919,
+                #     "recall_macro": 0.085,
+                #     "f1_macro": 0.016108240933764364
+                #   },
+                # ...}
+                metrics_values[metric].append(metrics_json["metrics"][performanceMetricToMetricsKey[metric]])
+        # print(f'adding metrics_values for {test_config["bias_type"]} strength {test_config["bias_strength"]} to datasets')
+        # print(f'{metrics_values}')
+        datasets.append(metrics_values)
+        # test_accuracies: list[float] = []
+        # test_accuracies = get_metrics_accuracies(test_config["batch_filepaths"])
+        # print(f'datasets:')
+        # print(datasets)
+        # print(f'{test_config["bias_type"]} strength {test_config["bias_strength"]} count: {len(metrics_values[PerformanceMetric.ACCURACY])}')
+
+    # print("----")
+
+    latex_table = generate_performance_metrics_table(
+        datasets,
+        config_labels,
+        caption="Performance metrics (average over 30 trials) for test runs with 50 epochs, with and without bias",
+        label="tab:performance-metrics-50-epochs"
+    )
+    print(latex_table)
+
+    # print("----")
+    print("\n")
+
+    for target_metric in PerformanceMetric:
+
+        latex_summary_table = generate_summary_metrics_table(
+            datasets,
+            config_labels,
+            # e.g. target_performance_metric=PerformanceMetric.ACCURACY,
+            target_performance_metric=target_metric,
+            caption=f"{target_metric.value.capitalize()} summary metrics (avg. over 30 trials) for test runs with 50 epochs, with and without bias",
+            label=f"tab:summary-metrics-{target_metric.value}-50"
+        )
+        print(latex_summary_table)
+
+        # print("----")
+        print("\n")
+
 
 def generate_150_epochs_results_tables() -> None:
     config_labels: list[str] = [
@@ -845,7 +1098,7 @@ def generate_150_epochs_results_tables() -> None:
             metrics_values[metric] = []
             for filepath in test_config["batch_filepaths"]:
                 metrics_json: dict[str, object] = get_metrics_results(filepath)
-                # relevant data:
+                # relevant data from metrics JSON files:
                 # { ...
                 # "metrics": {
                 #     "accuracy": 0.085,
@@ -886,7 +1139,7 @@ def generate_150_epochs_results_tables() -> None:
             caption=f"{target_metric.value.capitalize()} summary metrics (avg. over 30 trials) for test runs with 150 epochs, with and without bias",
             label=f"tab:summary-metrics-{target_metric.value}-150"
         )
-        print(latex_summary_table)
+        # print(latex_summary_table)
         
         print("----")
 
@@ -909,41 +1162,49 @@ class SummaryMetric(Enum):
     MIN = 'min'
     STD = 'std'
 
-def generate_performance_metrics_table(datasets: list[dict[PerformanceMetric, list[float]]], dataset_labels: list[str], caption: str | None = None, label: str | None = None, bold_headers: bool = True) -> str:
+def generate_performance_metrics_table(datasets: list[dict[PerformanceMetric, list[float]]],
+                                       dataset_labels: list[str],
+                                       caption: str | None = None,
+                                       label: str | None = None,
+                                       bold_headers: bool = True,
+                                       bold_best_values: bool = True,
+                                       verbose: bool = False) -> str:
     """
     Generates performance metrics table (precision, recall, F1, etc.) for the given datasets
     :param datasets: list of dictionaries of data, one key per performance metric
     :param dataset_labels: list of strings representing the labels for the datasets (leftmost column)
-    :param caption: optional latex caption for the table, e.g. "Performance metrics (average over all trials) for test runs with 150 epochs"
-    :param label: optional latex label for the table, e.g. "tab:performance-metrics-150-epochs"
-    :param bold_headers: whether to add bold latex formatting to the table headers
+    :param caption: optional LaTeX caption for the table, e.g. "Performance metrics (average over all trials) for test runs with 150 epochs"
+    :param label: optional LaTeX label for the table, e.g. "tab:performance-metrics-150-epochs"
+    :param bold_headers: whether to add bold LaTeX formatting to the table headers
+    :param bold_best_values: whether to add bold LaTeX formatting to the best values in the table
+    :param verbose: whether to print verbose messages to the console
     """
     if len(datasets) != len(dataset_labels):
         raise ValueError(f"Datasets (length {len(datasets)}) and dataset labels (length {len(dataset_labels)}) must have the same length")
     # datasets example:
     # [
     #     {
-    #         SummaryMetric.ACCURACY: [0.5, 0.65, 0.7],
-    #         SummaryMetric.PRECISION: [0.5, 0.6, 0.7],
-    #         SummaryMetric.RECALL: [0.55, 0.6, 0.7],
-    #         SummaryMetric.F1: [0.5, 0.6, 0.7],
+    #         PerformanceMetric.ACCURACY: [0.5, 0.65, 0.7],
+    #         PerformanceMetric.PRECISION: [0.5, 0.6, 0.7],
+    #         PerformanceMetric.RECALL: [0.55, 0.6, 0.7],
+    #         PerformanceMetric.F1: [0.5, 0.6, 0.7],
     #     },
     #     {
-    #         SummaryMetric.ACCURACY: [0.5, 0.9, 0.7],
-    #         SummaryMetric.PRECISION: [0.3, 0.6, 0.7],
-    #         SummaryMetric.RECALL: [0.5, 0.6, 0.7],
-    #         SummaryMetric.F1: [0.4, 0.6, 0.7],
+    #         PerformanceMetric.ACCURACY: [0.5, 0.9, 0.7],
+    #         PerformanceMetric.PRECISION: [0.3, 0.6, 0.7],
+    #         PerformanceMetric.RECALL: [0.5, 0.6, 0.7],
+    #         PerformanceMetric.F1: [0.4, 0.6, 0.7],
     #     }
     # ]
-    print(f'generating summary metrics table for datasets:')
+    print(f'generating summary metrics table for datasets:') if verbose else None
     # for dataset in datasets:
     #     print(f'dataset: {dataset}')
         
-    print('----')
+    print('----') if verbose else None
     # print(datasets)
-    print('----')
-    print(f'datasets length: {len(datasets)}')
-    print(f'dataset_labels: {dataset_labels}')
+    print('----') if verbose else None
+    print(f'datasets length: {len(datasets)}') if verbose else None
+    print(f'dataset_labels: {dataset_labels}') if verbose else None
     
     table_data: list[list[str|float]] = []
     # build table header
@@ -959,36 +1220,6 @@ def generate_performance_metrics_table(datasets: list[dict[PerformanceMetric, li
             row.append(np.mean(dataset[metric]))
         table_data.append(row)
         
-    # TODO: add table styles like this:
-    # \begin{table}[H]
-    # \centering
-    # \begin{tabular}{@{}ll@{}}
-    # \toprule
-    # {\textbf{statistic}} & {\textbf{value}} \\ 
-    # \midrule
-    # {mean}               & {0.8514}         \\
-    # {standard deviation} & {0.0464}         \\
-    # {min}                & {0.7717}         \\
-    # {max}                & {0.9525}         \\
-    # \bottomrule
-    # \end{tabular}
-    # \caption{Summary statistics for the accuracy scores of a set of 30 vision transformers trained for 50 epochs with a sigmoid attention bias map with high weight}
-    # \label{tab:50-epochs-summary-statistics}
-    # \end{table}
-    
-    # default prints like this:
-    
-    # \begin{tabular}{lrrrr}
-    # \hline
-    #  configuration              &   accuracy &   precision &   recall &     F1 \\
-    # \hline
-    #  0.25 strength sigmoid bias &     0.7403 &      0.7536 &   0.7403 & 0.7140 \\
-    #  0.25 strength combo bias   &     0.8370 &      0.8614 &   0.8370 & 0.8188 \\
-    #  4.00 strength sigmoid bias &     0.9014 &      0.9330 &   0.9014 & 0.8916 \\
-    #  4.00 strength combo bias   &     0.8756 &      0.8991 &   0.8756 & 0.8633 \\
-    # \hline
-    # \end{tabular}
-    
     # print table
     # print(tabulate(table_data, headers="firstrow", tablefmt="fancy_grid"))
     # table_rows, column_widths = tabulate(table_data)
@@ -1019,22 +1250,168 @@ def generate_performance_metrics_table(datasets: list[dict[PerformanceMetric, li
         # latex_table: str = table_top + "\n\\toprule\n" + bold_header_row + "\n\\midrule\n" + table_bottom
         latex_table: str = table_top + "\\toprule\n" + table_bottomsplit
         
-        # TODO: in table body columns, boldface the highest value in each column
+        # TODO: in table body columns, boldface the highest mean value in each column
+        # TODO: in table body columns, boldface the lowest standard deviation value in each column
+    print('@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ performance metrics table')
+    print(latex_table)
+    print('@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ end performance metrics table')
+    
+    ################## begin TEST
+
+    best_values: dict[PerformanceMetric, float] = {}
+    for metric in PerformanceMetric:
+        metric_index = list(PerformanceMetric).index(metric)
+        # performance metric table values are all mean values, so highest is best
+        # datasets example:
+        # [
+        #     {
+        #         PerformanceMetric.ACCURACY:  [0.5, 0.65, 0.7, 0.5, 0.65, 0.7, 0.5, 0.65, 0.7, 0.5, 0.65, 0.7, 0.5, 0.65, 0.7],
+        #         PerformanceMetric.PRECISION: [0.5, 0.6, 0.7, 0.5, 0.6, 0.7, 0.5, 0.6, 0.7, 0.5, 0.6, 0.7, 0.5, 0.6, 0.7],
+        #         PerformanceMetric.RECALL:    [0.55, 0.6, 0.7, 0.55, 0.6, 0.7, 0.55, 0.6, 0.7, 0.55, 0.6, 0.7, 0.55, 0.6, 0.7],
+        #         PerformanceMetric.F1:        [0.5, 0.6, 0.7, 0.5, 0.6, 0.7, 0.5, 0.6, 0.7, 0.5, 0.6, 0.7, 0.5, 0.6, 0.7],
+        #     },
+        #     {
+        #         PerformanceMetric.ACCURACY:  [0.5, 0.9, 0.7, 0.5, 0.9, 0.7, 0.5, 0.9, 0.7, 0.5, 0.9, 0.7, 0.5, 0.9, 0.7],
+        #         PerformanceMetric.PRECISION: [0.3, 0.6, 0.7, 0.3, 0.6, 0.7, 0.3, 0.6, 0.7, 0.3, 0.6, 0.7, 0.3, 0.6, 0.7],
+        #         PerformanceMetric.RECALL:    [0.5, 0.6, 0.7, 0.5, 0.6, 0.7, 0.5, 0.6, 0.7, 0.5, 0.6, 0.7, 0.5, 0.6, 0.7],
+        #         PerformanceMetric.F1:        [0.4, 0.6, 0.7, 0.4, 0.6, 0.7, 0.4, 0.6, 0.7, 0.4, 0.6, 0.7, 0.4, 0.6, 0.7],
+        #     }
+        # ]
+        # 
+        # table_data example:
+        # [
+        #   ['configuration', '__backslash__makecell[r]__opencurly__accuracy__backslash____backslash__mean__closecurly__', '__backslash__makecell[r]__opencurly__accuracy__backslash____backslash__max__closecurly__', '__backslash__makecell[r]__opencurly__accuracy__backslash____backslash__min__closecurly__', '__backslash__makecell[r]__opencurly__accuracy__backslash____backslash__std__closecurly__'],
+        #   ['0.00 strength (no bias)', 0.2570277777777778, 0.6016666666666667, 0.08333333333333333, 0.1329624500273816],
+        #   ['0.25 strength sigmoid bias', 0.24283333333333335, 0.5433333333333333, 0.08333333333333333, 0.13591538081004942],
+        #   ['0.25 strength combo bias', 0.19963888888888887, 0.5458333333333333, 0.075, 0.11387933903050496],
+        #   ['4.00 strength sigmoid bias', 0.851361111111111, 0.9525, 0.7716666666666666, 0.04561588992423855],
+        #   ['4.00 strength combo bias', 0.7797580645161291, 0.9391666666666667, 0.3525, 0.12939620491787987],
+        # ]
+        metric_values: list[float] = []
+        # append the value from this metric's column (skip the header row)
+        for row_index in range(1, len(table_data)):
+            metric_values.append(float(table_data[row_index][metric_index + 1]))
+        # best value for all performance metrics is the highest value
+        best_values[metric] = max(metric_values)
+
+    print(f'### best_values:')
+
+    for best_values_key in best_values:
+        print(f"{best_values_key}: {best_values[best_values_key]})")
+
+    # print table
+    # latex_table: str = "\\begin{table}[H]\n\\centering\n"
+    # latex_table: str = latex_table + tabulate(table_data, headers="firstrow", tablefmt="latex_booktabs", floatfmt=".4f")
+    # if caption is not None:
+    #     latex_table: str = latex_table + f"\n\\caption{{{caption}}}"
+    # if label is not None:
+    #     latex_table: str = latex_table + f"\n\\label{{{label}}}"
+    # latex_table: str = latex_table + "\n\\end{table}"
+    # for table_row in table_rows:
+    #     print(table_row) if verbose else None
+    # if bold_headers:
+    #     toprule_split: str = latex_table.split("\\toprule")
+    #     table_top: str = toprule_split[0]
+    #     # remove the first newline before the first header text
+    #     table_bottomsplit: str = toprule_split[1].replace("\n", "", 1)
+    #     bottomrule_split: str = table_bottomsplit.split("\\midrule")
+    #     header_row: str = bottomrule_split[0]
+    # 
+    #     header_row_elements: list[str] = header_row.replace("\\", "").split("&")
+    #     header_row_nonewline: list[str] = [element.replace("\n", "") for element in header_row_elements]
+    #     bold_header_row_elements: list[str] = [f"\\textbf{{{element.strip()}}}" for element in header_row_nonewline]
+    #     bold_header_row: str = " & ".join(bold_header_row_elements) + " \\\\\n"
+    #     table_bottomsplit = table_bottomsplit.replace(header_row, bold_header_row)
+    # 
+    #     latex_table: str = table_top + "\\toprule\n" + table_bottomsplit
+
+    print("@@@ latex_table before special character swaps:")
+    print(latex_table)
+    print("@@@\n")
+
+    if bold_best_values:
+        # for each row
+        #  for each column
+        #    get the matching metric
+        #    get the matching best value for this metric
+        #    if column value matches the best value, bold it
+        midrule_top_split = latex_table.split("\\midrule\n")[0]
+        midrule_bottom_split = latex_table.split("\\midrule\n")[1]
+        print(f"\n##### midrule_bottom_split: \n{midrule_bottom_split}\n#####")
+        bottomrule_top_split = midrule_bottom_split.split("\\bottomrule\n")[0]
+        print(f"##### bottomrule_top_split: \n{bottomrule_top_split}\n#####")
+        bottomrule_bottom_split = midrule_bottom_split.split("\\bottomrule\n")[1]
+
+        for row in bottomrule_top_split.split("\n"):
+            if len(row) == 0:
+                continue
+            # if row starts with one of the configuration labels:
+            row_elements: list[str] = row.replace("\\", "").split("&")
+            row_nonewline: list[str] = [element.replace("\n", "") for element in row_elements]
+
+            performance_metrics_in_dataset: list[PerformanceMetric] = [x for i,x in enumerate(datasets[0])]
+
+            for i in range(0, len(row_nonewline) - 1):
+                # skip the first column (the row label)
+                element = row_nonewline[i + 1]
+                best_value_text: str = f'{best_values[performance_metrics_in_dataset[i]]:.4f}'
+                # print(f"-- checking element {element.strip()} for {performance_metrics_in_dataset[i]} best value ({best_values[performance_metrics_in_dataset[i]]})")
+                print(f"-- checking element {element.strip()} for {performance_metrics_in_dataset[i]} best value ({best_value_text})")
+                # if the value in this column is the best value for this column
+                # if element.strip() == best_values[performance_metrics_in_dataset[i]]:
+                if element.strip() == best_value_text:
+                    print(f"FOUND")
+                    row_nonewline[i + 1] = f"__backslash__textbf__opencurly__{element.strip()}__closecurly__"
+            bold_row_elements: list[str] = [f"{element.strip()}" for element in row_nonewline]
+            print(f"bold_row_elements: {bold_row_elements}")
+            # bold_row: str = " & ".join(bold_row_elements) + " \\\\"
+            bold_row: str = " & ".join(bold_row_elements)
+            print(f"@@ bold_row no end char:\n{bold_row}\n@@")
+            bold_row = bold_row + " __backslash____backslash__"
+            print(f"bold_row: {bold_row}")
+            bottomrule_top_split = bottomrule_top_split.replace(row, bold_row)
+            print(f"$$$$$$$$ bottomrule_top_split: \n{bottomrule_top_split}\n$$$$$$$$")
+
+        latex_table = f'{midrule_top_split}__backslash__midrule\n{bottomrule_top_split}__backslash__bottomrule\n{bottomrule_bottom_split}'
+        print(f"---------------- latex_table recombined: \n{latex_table}\n------------------")
+
+    # add line breaks to headers
+    latex_table = latex_table.replace("__backslash__", "\\")
+    latex_table = latex_table.replace("__opencurly__", "{")
+    latex_table = latex_table.replace("__closecurly__", "}")
+
+    print(f"$$$$ latex_table:\n{latex_table}\n")
+
+    # reduce whitespace between columns
+    long_spaces_regex = re.compile(r"\s{3,}")
+    latex_table = long_spaces_regex.sub("   ", latex_table)
+
+
+    ################## end TEST
+    
+    
         
     return latex_table
 
 
-def generate_summary_metrics_table(datasets: list[dict[PerformanceMetric, list[float]]], dataset_labels: list[str], target_performance_metric: PerformanceMetric,
-                                       caption: str | None = None, label: str | None = None,
-                                       bold_headers: bool = True) -> str:
+def generate_summary_metrics_table(datasets: list[dict[PerformanceMetric, list[float]]], 
+                                   dataset_labels: list[str], 
+                                   target_performance_metric: PerformanceMetric,
+                                   caption: str | None = None,
+                                   label: str | None = None,
+                                   bold_headers: bool = True,
+                                   bold_best_values: bool = True,
+                                   verbose: bool = False) -> str:
     """
-    Generates performance metrics table (precision, recall, F1, etc.) for the given datasets
+    Generates summary metrics table (mean, max, min, std) for a given performance metric for the given datasets
     :param datasets: list of dictionaries of data, one key per performance metric
     :param dataset_labels: list of strings representing the labels for the datasets (leftmost column)
     :param target_performance_metric: the performance metric to select from the datasets when calculating summary metrics
-    :param caption: optional latex caption for the table, e.g. "Performance metrics (average over all trials) for test runs with 150 epochs"
-    :param label: optional latex label for the table, e.g. "tab:performance-metrics-150-epochs"
-    :param bold_headers: whether to add bold latex formatting to the table headers
+    :param caption: optional LaTeX caption for the table, e.g. "Performance metrics (average over all trials) for test runs with 150 epochs"
+    :param label: optional LaTeX label for the table, e.g. "tab:performance-metrics-150-epochs"
+    :param bold_headers: whether to add bold LaTeX formatting to the table headers
+    :param bold_best_values: whether to add bold LaTeX formatting to the best values in each column
+    :param verbose: whether to print additional information to the console (for development/debugging)
     """
     if len(datasets) != len(dataset_labels):
         raise ValueError(
@@ -1042,27 +1419,27 @@ def generate_summary_metrics_table(datasets: list[dict[PerformanceMetric, list[f
     # datasets example:
     # [
     #     {
-    #         SummaryMetric.ACCURACY: [0.5, 0.65, 0.7],
-    #         SummaryMetric.PRECISION: [0.5, 0.6, 0.7],
-    #         SummaryMetric.RECALL: [0.55, 0.6, 0.7],
-    #         SummaryMetric.F1: [0.5, 0.6, 0.7],
+    #         PerformanceMetric.ACCURACY: [0.5, 0.65, 0.7],
+    #         PerformanceMetric.PRECISION: [0.5, 0.6, 0.7],
+    #         PerformanceMetric.RECALL: [0.55, 0.6, 0.7],
+    #         PerformanceMetric.F1: [0.5, 0.6, 0.7],
     #     },
     #     {
-    #         SummaryMetric.ACCURACY: [0.5, 0.9, 0.7],
-    #         SummaryMetric.PRECISION: [0.3, 0.6, 0.7],
-    #         SummaryMetric.RECALL: [0.5, 0.6, 0.7],
-    #         SummaryMetric.F1: [0.4, 0.6, 0.7],
+    #         PerformanceMetric.ACCURACY: [0.5, 0.9, 0.7],
+    #         PerformanceMetric.PRECISION: [0.3, 0.6, 0.7],
+    #         PerformanceMetric.RECALL: [0.5, 0.6, 0.7],
+    #         PerformanceMetric.F1: [0.4, 0.6, 0.7],
     #     }
     # ]
-    print(f'generating summary metrics table for datasets:')
+    print(f'generating summary metrics table for datasets:') if verbose else None
     # for dataset in datasets:
     #     print(f'dataset: {dataset}')
 
-    print('----')
-    # print(datasets)
-    print('----')
-    print(f'datasets length: {len(datasets)}')
-    print(f'dataset_labels: {dataset_labels}')
+    print('----') if verbose else None
+    print(datasets)
+    print('----') if verbose else None
+    print(f'datasets length: {len(datasets)}') if verbose else None
+    print(f'dataset_labels: {dataset_labels}') if verbose else None
     selected_summary_metrics: list[SummaryMetric] = [SummaryMetric.MEAN, SummaryMetric.MAX, SummaryMetric.MIN, SummaryMetric.STD]
 
     header_row: list[str] = ["configuration"] + [metric.value for metric in selected_summary_metrics]
@@ -1090,39 +1467,70 @@ def generate_summary_metrics_table(datasets: list[dict[PerformanceMetric, list[f
         #     row.append(np.min(dataset[metric]))
         #     row.append(np.std(dataset[metric]))
         table_data.append(row)
+        
+    print(f'$$$ table_data:')
+    for row in table_data:
+        print(row)
 
-    # TODO: add table styles like this:
+    # example table output:
+    # 
     # \begin{table}[H]
     # \centering
-    # \begin{tabular}{@{}ll@{}}
+    # \begin{tabular}{lrrrr}
     # \toprule
-    # {\textbf{statistic}} & {\textbf{value}} \\
+    # \textbf{configuration} & \textbf{accuracy} & \textbf{precision} & \textbf{recall} & \textbf{F1} \\
     # \midrule
-    # {mean}               & {0.8514}         \\
-    # {standard deviation} & {0.0464}         \\
-    # {min}                & {0.7717}         \\
-    # {max}                & {0.9525}         \\
+    #  0.00 strength (no bias)    &     0.2570 &      0.2159 &   0.2570 & 0.1843 \\
+    #  0.25 strength sigmoid bias &     0.2428 &      0.1930 &   0.2428 & 0.1660 \\
+    #  0.25 strength combo bias   &     0.1996 &      0.1524 &   0.1996 & 0.1262 \\
+    #  4.00 strength sigmoid bias &     0.8514 &      0.8723 &   0.8514 & 0.8338 \\
+    #  4.00 strength combo bias   &     0.7798 &      0.8026 &   0.7798 & 0.7511 \\
     # \bottomrule
     # \end{tabular}
-    # \caption{Summary statistics for the accuracy scores of a set of 30 vision transformers trained for 50 epochs with a sigmoid attention bias map with high weight}
-    # \label{tab:50-epochs-summary-statistics}
+    # \caption{Performance metrics (average over 30 trials) for test runs with 50 epochs, with and without bias}
+    # \label{tab:performance-metrics-50-epochs}
     # \end{table}
-
-    # default prints like this:
-
-    # \begin{tabular}{lrrrr}
-    # \hline
-    #  configuration              &   accuracy &   precision &   recall &     F1 \\
-    # \hline
-    #  0.25 strength sigmoid bias &     0.7403 &      0.7536 &   0.7403 & 0.7140 \\
-    #  0.25 strength combo bias   &     0.8370 &      0.8614 &   0.8370 & 0.8188 \\
-    #  4.00 strength sigmoid bias &     0.9014 &      0.9330 &   0.9014 & 0.8916 \\
-    #  4.00 strength combo bias   &     0.8756 &      0.8991 &   0.8756 & 0.8633 \\
-    # \hline
-    # \end{tabular}
-
-    # TODO: append table and caption before and after tabular
-    # TODO: boldface the header row text
+    
+    # TODO: boldface highest mean and lowest std in each column
+    
+    best_values: dict[PerformanceMetric, float] = {}
+    for metric in PerformanceMetric:
+        metric_index = list(PerformanceMetric).index(metric)
+        # performance metric table values are all mean values, so highest is best
+        # datasets example:
+        # [
+        #     {
+        #         PerformanceMetric.ACCURACY:  [0.5, 0.65, 0.7, 0.5, 0.65, 0.7, 0.5, 0.65, 0.7, 0.5, 0.65, 0.7, 0.5, 0.65, 0.7],
+        #         PerformanceMetric.PRECISION: [0.5, 0.6, 0.7, 0.5, 0.6, 0.7, 0.5, 0.6, 0.7, 0.5, 0.6, 0.7, 0.5, 0.6, 0.7],
+        #         PerformanceMetric.RECALL:    [0.55, 0.6, 0.7, 0.55, 0.6, 0.7, 0.55, 0.6, 0.7, 0.55, 0.6, 0.7, 0.55, 0.6, 0.7],
+        #         PerformanceMetric.F1:        [0.5, 0.6, 0.7, 0.5, 0.6, 0.7, 0.5, 0.6, 0.7, 0.5, 0.6, 0.7, 0.5, 0.6, 0.7],
+        #     },
+        #     {
+        #         PerformanceMetric.ACCURACY:  [0.5, 0.9, 0.7, 0.5, 0.9, 0.7, 0.5, 0.9, 0.7, 0.5, 0.9, 0.7, 0.5, 0.9, 0.7],
+        #         PerformanceMetric.PRECISION: [0.3, 0.6, 0.7, 0.3, 0.6, 0.7, 0.3, 0.6, 0.7, 0.3, 0.6, 0.7, 0.3, 0.6, 0.7],
+        #         PerformanceMetric.RECALL:    [0.5, 0.6, 0.7, 0.5, 0.6, 0.7, 0.5, 0.6, 0.7, 0.5, 0.6, 0.7, 0.5, 0.6, 0.7],
+        #         PerformanceMetric.F1:        [0.4, 0.6, 0.7, 0.4, 0.6, 0.7, 0.4, 0.6, 0.7, 0.4, 0.6, 0.7, 0.4, 0.6, 0.7],
+        #     }
+        # ]
+        # 
+        # table_data example:
+        # [
+        #   ['configuration', '__backslash__makecell[r]__opencurly__accuracy__backslash____backslash__mean__closecurly__', '__backslash__makecell[r]__opencurly__accuracy__backslash____backslash__max__closecurly__', '__backslash__makecell[r]__opencurly__accuracy__backslash____backslash__min__closecurly__', '__backslash__makecell[r]__opencurly__accuracy__backslash____backslash__std__closecurly__'],
+        #   ['0.00 strength (no bias)', 0.2570277777777778, 0.6016666666666667, 0.08333333333333333, 0.1329624500273816],
+        #   ['0.25 strength sigmoid bias', 0.24283333333333335, 0.5433333333333333, 0.08333333333333333, 0.13591538081004942],
+        #   ['0.25 strength combo bias', 0.19963888888888887, 0.5458333333333333, 0.075, 0.11387933903050496],
+        #   ['4.00 strength sigmoid bias', 0.851361111111111, 0.9525, 0.7716666666666666, 0.04561588992423855],
+        #   ['4.00 strength combo bias', 0.7797580645161291, 0.9391666666666667, 0.3525, 0.12939620491787987],
+        # ]
+        metric_values: list[float] = []
+        for row_index in range(1, len(table_data)):
+            metric_values.append(float(table_data[row_index][metric_index + 1]))
+        best_values[metric] = max(metric_values)
+        
+    print(f'### best_values:')
+    
+    for best_values_key in best_values:
+        print(f"{best_values_key}: {best_values[best_values_key]})")
 
     # print table
     # print(tabulate(table_data, headers="firstrow", tablefmt="fancy_grid"))
@@ -1157,10 +1565,64 @@ def generate_summary_metrics_table(datasets: list[dict[PerformanceMetric, list[f
 
         # TODO: in table body columns, boldface the highest value in each column
     
+    print("@@@ latex_table before special character swaps:")
+    print(latex_table)
+    print("@@@\n")
+    
+    if bold_best_values:
+        # for each row
+        #  for each column
+        #    get the matching metric
+        #    get the matching best value for this metric
+        #    if column value matches the best value, bold it
+        midrule_top_split = latex_table.split("\\midrule\n")[0]
+        midrule_bottom_split = latex_table.split("\\midrule\n")[1]
+        print(f"\n##### midrule_bottom_split: \n{midrule_bottom_split}\n#####")
+        bottomrule_top_split = midrule_bottom_split.split("\\bottomrule\n")[0]
+        print(f"##### bottomrule_top_split: \n{bottomrule_top_split}\n#####")
+        bottomrule_bottom_split = midrule_bottom_split.split("\\bottomrule\n")[1]
+        
+        for row in bottomrule_top_split.split("\n"):
+            if len(row) == 0:
+                continue
+            # if row starts with one of the configuration labels:
+            row_elements: list[str] = row.replace("\\", "").split("&")
+            row_nonewline: list[str] = [element.replace("\n", "") for element in row_elements]
+            
+            performance_metrics_in_dataset: list[PerformanceMetric] = [x for i,x in enumerate(datasets[0])]
+            
+            for i in range(0, len(row_nonewline) - 1):
+                # skip the first column (the row label)
+                element = row_nonewline[i + 1]
+                best_value_text: str = f'{best_values[performance_metrics_in_dataset[i]]:.4f}'
+                # print(f"-- checking element {element.strip()} for {performance_metrics_in_dataset[i]} best value ({best_values[performance_metrics_in_dataset[i]]})")
+                print(f"-- checking element {element.strip()} for {performance_metrics_in_dataset[i]} best value ({best_value_text})")
+                # if the value in this column is the best value for this column
+                # if element.strip() == best_values[performance_metrics_in_dataset[i]]:
+                if element.strip() == best_value_text:
+                    print(f"FOUND")
+                    row_nonewline[i + 1] = f"__backslash__textbf__opencurly__{element.strip()}__closecurly__"
+            bold_row_elements: list[str] = [f"{element.strip()}" for element in row_nonewline]
+            print(f"bold_row_elements: {bold_row_elements}")
+            # bold_row: str = " & ".join(bold_row_elements) + " \\\\"
+            bold_row: str = " & ".join(bold_row_elements)
+            print(f"@@ bold_row no end char:\n{bold_row}\n@@")
+            bold_row = bold_row + " __backslash____backslash__"
+            print(f"bold_row: {bold_row}")
+            bottomrule_top_split = bottomrule_top_split.replace(row, bold_row)
+            print(f"$$$$$$$$ bottomrule_top_split: \n{bottomrule_top_split}\n$$$$$$$$")
+            
+        latex_table = f'{midrule_top_split}__backslash__midrule\n{bottomrule_top_split}__backslash__bottomrule\n{bottomrule_bottom_split}'
+        print(f"---------------- latex_table recombined: \n{latex_table}\n------------------")
+    
+    # TODO: this best_value code works for max values (appropriate for performance metrics tables, but not quite for summary metrics)
+    
     # add line breaks to headers
     latex_table = latex_table.replace("__backslash__", "\\")
     latex_table = latex_table.replace("__opencurly__", "{")
     latex_table = latex_table.replace("__closecurly__", "}")
+    
+    print(f"$$$$ latex_table:\n{latex_table}\n")
     
     # reduce whitespace between columns
     long_spaces_regex = re.compile(r"\s{3,}")
@@ -1170,11 +1632,14 @@ def generate_summary_metrics_table(datasets: list[dict[PerformanceMetric, list[f
 
 
 if __name__ == "__main__":
-    plot_50_epochs_histogram()
-    plot_150_epochs_histogram()
-    plot_250_epochs_histogram()
+    # plot_50_epochs_histogram()
+    # plot_150_epochs_histogram()
+    # plot_250_epochs_histogram()
     
+    # generate_50_epochs_results_tables()
     generate_150_epochs_results_tables()
+    # generate_250_epochs_results_tables()
+    
     # dummy datasets:
     test_datasets: list[dict[PerformanceMetric, list[float]]] = [
         {
