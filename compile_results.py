@@ -1646,8 +1646,8 @@ if __name__ == "__main__":
     # plot_250_epochs_histogram()
     
     # plot performance metrics tables and summary tables
-    # generate_50_epochs_results_tables(verbose=False)
-    # generate_150_epochs_results_tables(verbose=False)
+    generate_50_epochs_results_tables(verbose=False)
+    generate_150_epochs_results_tables(verbose=False)
     generate_250_epochs_results_tables(verbose=False)
     
     print("\ndone.")
