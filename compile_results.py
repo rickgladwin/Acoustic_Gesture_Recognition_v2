@@ -981,7 +981,7 @@ def generate_50_epochs_results_tables(verbose: bool = False) -> None:
     latex_table = generate_performance_metrics_table(
         datasets,
         config_labels,
-        caption="Performance metrics (average over 30 trials) for test runs with 50 epochs, with and without bias",
+        caption="Performance metrics (mean over 30 trials) for test runs with 50 epochs, with and without bias",
         label="tab:performance-metrics-50-epochs",
         verbose=verbose,
     )
@@ -1000,7 +1000,7 @@ def generate_50_epochs_results_tables(verbose: bool = False) -> None:
             config_labels,
             # e.g. target_performance_metric=PerformanceMetric.ACCURACY,
             target_performance_metric=target_metric,
-            caption=f"{target_metric.value.capitalize()} summary metrics (avg. over 30 trials) for test runs with 50 epochs, with and without bias",
+            caption=f"{target_metric.value.capitalize()} summary metrics (mean over 30 trials) for test runs with 50 epochs, with and without bias",
             label=f"tab:summary-metrics-{target_metric.value}-50",
             verbose=verbose,
         )
@@ -1083,7 +1083,7 @@ def generate_150_epochs_results_tables(verbose: bool = False) -> None:
     latex_table = generate_performance_metrics_table(
         datasets, 
         config_labels, 
-        caption="Performance metrics (average over 30 trials) for test runs with 150 epochs, with and without bias", 
+        caption="Performance metrics (mean over 30 trials) for test runs with 150 epochs, with and without bias", 
         label="tab:performance-metrics-150-epochs",
         verbose=verbose,
     )
@@ -1103,7 +1103,7 @@ def generate_150_epochs_results_tables(verbose: bool = False) -> None:
             config_labels,
             # e.g. target_performance_metric=PerformanceMetric.ACCURACY,
             target_performance_metric=target_metric,
-            caption=f"{target_metric.value.capitalize()} summary metrics (avg. over 30 trials) for test runs with 150 epochs, with and without bias",
+            caption=f"{target_metric.value.capitalize()} summary metrics (mean over 30 trials) for test runs with 150 epochs, with and without bias",
             label=f"tab:summary-metrics-{target_metric.value}-150",
             verbose=verbose,
         )
@@ -1189,7 +1189,7 @@ def generate_250_epochs_results_tables(verbose: bool = False) -> None:
     latex_table = generate_performance_metrics_table(
         datasets,
         config_labels,
-        caption="Performance metrics (average over 15 trials) for test runs with 250 epochs, with and without bias",
+        caption="Performance metrics (mean over 15 trials) for test runs with 250 epochs, with and without bias",
         label="tab:performance-metrics-250-epochs",
         verbose=verbose,
     )
@@ -1209,7 +1209,7 @@ def generate_250_epochs_results_tables(verbose: bool = False) -> None:
             config_labels,
             # e.g. target_performance_metric=PerformanceMetric.ACCURACY,
             target_performance_metric=target_metric,
-            caption=f"{target_metric.value.capitalize()} summary metrics (avg. over 15 trials) for test runs with 250 epochs, with and without bias",
+            caption=f"{target_metric.value.capitalize()} summary metrics (mean over 15 trials) for test runs with 250 epochs, with and without bias",
             label=f"tab:summary-metrics-{target_metric.value}-250",
             verbose=verbose,
         )
@@ -1249,7 +1249,7 @@ def generate_performance_metrics_table(datasets: list[dict[PerformanceMetric, li
     Generates performance metrics table (precision, recall, F1, etc.) for the given datasets
     :param datasets: list of dictionaries of data, one key per performance metric
     :param dataset_labels: list of strings representing the labels for the datasets (leftmost column)
-    :param caption: optional LaTeX caption for the table, e.g. "Performance metrics (average over all trials) for test runs with 150 epochs"
+    :param caption: optional LaTeX caption for the table, e.g. "Performance metrics (mean over all trials) for test runs with 150 epochs"
     :param label: optional LaTeX label for the table, e.g. "tab:performance-metrics-150-epochs"
     :param bold_headers: whether to add bold LaTeX formatting to the table headers
     :param bold_best_values: whether to add bold LaTeX formatting to the best values in the table
@@ -1436,7 +1436,7 @@ def generate_summary_metrics_table(datasets: list[dict[PerformanceMetric, list[f
     :param datasets: list of dictionaries of data, one key per performance metric
     :param dataset_labels: list of strings representing the labels for the datasets (leftmost column)
     :param target_performance_metric: the performance metric to select from the datasets when calculating summary metrics
-    :param caption: optional LaTeX caption for the table, e.g. "Performance metrics (average over all trials) for test runs with 150 epochs"
+    :param caption: optional LaTeX caption for the table, e.g. "Performance metrics (mean over all trials) for test runs with 150 epochs"
     :param label: optional LaTeX label for the table, e.g. "tab:performance-metrics-150-epochs"
     :param bold_headers: whether to add bold LaTeX formatting to the table headers
     :param bold_best_values: whether to add bold LaTeX formatting to the best values in each column
@@ -1505,7 +1505,7 @@ def generate_summary_metrics_table(datasets: list[dict[PerformanceMetric, list[f
     #  4.00 strength combo bias   &     0.7798 &      0.8026 &   0.7798 & 0.7511 \\
     # \bottomrule
     # \end{tabular}
-    # \caption{Performance metrics (average over 30 trials) for test runs with 50 epochs, with and without bias}
+    # \caption{Performance metrics (mean over 30 trials) for test runs with 50 epochs, with and without bias}
     # \label{tab:performance-metrics-50-epochs}
     # \end{table}
     
