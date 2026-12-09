@@ -527,6 +527,118 @@ def plot_150_epochs_histogram() -> None:
     plt.show(block=False)
 
 
+####
+
+metrics_results_filepath_sigmoid_4p0_250: list[Path] = [
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_011806.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_004613.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_001415.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_234158.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_231002.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_113753.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_110507.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_103227.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_095934.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_092658.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_085426.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_082150.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_074915.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_071618.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_121103.json"),
+]
+
+metrics_results_filepaths_combo_4p0_250: list[Path] = [
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_035914.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_032659.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_025448.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_022230.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_015019.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_184700.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_181359.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_174045.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_163443.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_160147.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_152854.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_145558.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_142318.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_135057.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_170736.json"),
+]
+
+# metrics_results_filepaths_combo_0p0_250: list[Path] = [
+#     Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260913_010221.json"),
+#     Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260913_003125.json"),
+#     Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260913_000028.json"),
+#     Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260909_080513.json"),
+#     Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260909_073430.json"),
+#     Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260909_070337.json"),
+#     Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260909_063259.json"),
+#     Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260909_060207.json"),
+#     Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260909_053144.json"),
+#     Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260909_050054.json"),
+#     Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_014849.json"),
+#     Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_011724.json"),
+#     Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_004613.json"),
+#     Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_001456.json"),
+#     Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_234407.json"),
+# ]
+
+metrics_results_filepaths_sigmoid_0p0_250: list[Path] = [
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_163752.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_160418.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_133215.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_130045.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260913_010221.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260913_003125.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260913_000028.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260909_080513.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260909_073430.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260909_070337.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260909_063259.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260909_060207.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260909_053144.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260909_050054.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_140502.json"),
+]
+
+metrics_results_filepaths_sigmoid_0p25_250: list[Path] = [
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_122023.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_114649.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_111259.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_093509.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_090158.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_172014.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_164653.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_161351.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_150834.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_140231.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_110521.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_103236.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_100012.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_002939.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_143518.json"),
+]
+
+metrics_results_filepaths_combo_0p25_250: list[Path] = [
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_133300.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_130038.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_122806.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_115533.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_112321.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_222946.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_215715.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_212435.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_205215.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_200739.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_193420.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_190111.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_175545.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261202_235740.json"),
+    Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_182828.json"),
+]
+
+####
+
 
 def plot_250_epochs_histogram() -> None:
     batch_results_filepaths_sigmoid_4p0_250: list[Path] = [
@@ -543,114 +655,6 @@ def plot_250_epochs_histogram() -> None:
         Path("results/batches/batch_20260910_071618.json"),
         Path("results/batches/batch_20260910_135057.json"),
         Path("results/batches/batch_20261202_235740.json"),
-    ]
-    
-    metrics_results_filepath_sigmoid_4p0_250: list[Path] = [
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_011806.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_004613.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_001415.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_234158.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_231002.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_113753.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_110507.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_103227.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_095934.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_092658.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_085426.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_082150.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_074915.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_071618.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_121103.json"),
-    ]
-    
-    metrics_results_filepaths_combo_4p0_250: list[Path] = [
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_035914.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_032659.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_025448.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_022230.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_015019.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_184700.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_181359.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_174045.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_163443.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_160147.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_152854.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_145558.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_142318.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_135057.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260910_170736.json"),
-    ]
-    
-    metrics_results_filepaths_combo_0p0_250: list[Path] = [
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260913_010221.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260913_003125.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260913_000028.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260909_080513.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260909_073430.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260909_070337.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260909_063259.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260909_060207.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260909_053144.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260909_050054.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_014849.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_011724.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_004613.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_001456.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_234407.json"),
-    ]
-    
-    metrics_results_filepaths_sigmoid_0p0_250: list[Path] = [
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_163752.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_160418.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_133215.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_130045.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260913_010221.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260913_003125.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260913_000028.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260909_080513.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260909_073430.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260909_070337.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260909_063259.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260909_060207.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260909_053144.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20260909_050054.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_140502.json"),
-    ]
-    
-    metrics_results_filepaths_sigmoid_0p25_250: list[Path] = [
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_122023.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_114649.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_111259.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_093509.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261204_090158.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_172014.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_164653.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_161351.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_150834.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_140231.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_110521.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_103236.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_100012.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_002939.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_143518.json"),
-    ]
-    
-    metrics_results_filepaths_combo_0p25_250: list[Path] = [
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_133300.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_130038.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_122806.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_115533.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261205_112321.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_222946.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_215715.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_212435.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_205215.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_200739.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_193420.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_190111.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_175545.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261202_235740.json"),
-        Path("results/metrics/vit/metrics_vit_subject_4_250_epochs_20261203_182828.json"),
     ]
 
     test_configurations: list[dict[str, AttentionBiasType | float | list[Path]]] = [
@@ -1156,6 +1160,114 @@ def generate_150_epochs_results_tables(verbose: bool = False) -> None:
         
         print("----") if verbose else None
 
+
+def generate_250_epochs_results_tables(verbose: bool = False) -> None:
+    config_labels: list[str] = [
+        "0.00 strength (no bias)",
+        "0.25 strength sigmoid bias",
+        "0.25 strength combo bias",
+        "4.00 strength sigmoid bias",
+        "4.00 strength combo bias",
+    ]
+
+    test_configurations: list[dict[str, AttentionBiasType | float | list[Path]]] = [
+        {
+            "bias_type": AttentionBiasType.SIGMOID,
+            "bias_strength": 0.0,
+            "batch_filepaths": metrics_results_filepaths_sigmoid_0p0_250,
+            "use_metrics_filepaths": True,
+        },
+        {
+            "bias_type": AttentionBiasType.SIGMOID,
+            "bias_strength": 0.25,
+            "batch_filepaths": metrics_results_filepaths_sigmoid_0p25_250,
+            "use_metrics_filepaths": True,
+        },
+        {
+            "bias_type": AttentionBiasType.COMBO,
+            "bias_strength": 0.25,
+            "batch_filepaths": metrics_results_filepaths_combo_0p25_250,
+            "use_metrics_filepaths": True,
+        },
+        {
+            "bias_type": AttentionBiasType.SIGMOID,
+            "bias_strength": 4.00,
+            "batch_filepaths": metrics_results_filepath_sigmoid_4p0_250,
+            "use_metrics_filepaths": True,
+        },
+        {
+            "bias_type": AttentionBiasType.COMBO,
+            "bias_strength": 4.00,
+            "batch_filepaths": metrics_results_filepaths_combo_4p0_250,
+            "use_metrics_filepaths": True,
+        },
+    ]
+
+    datasets: list[dict[PerformanceMetric, list[float]]] = []
+
+    for test_config in test_configurations:
+        print(f'adding test_config for {test_config["bias_type"]} strength {test_config["bias_strength"]}') if verbose else None
+        metrics_values: dict[PerformanceMetric, list[float]] = {}
+        for metric in PerformanceMetric:
+            print(f'adding values for {metric.value}') if verbose else None
+            metrics_values[metric] = []
+            for filepath in test_config["batch_filepaths"]:
+                metrics_json: dict[str, object] = get_metrics_results(filepath)
+                # relevant data from metrics JSON files:
+                # { ...
+                # "metrics": {
+                #     "accuracy": 0.085,
+                #     "precision_macro": 0.09028937117417919,
+                #     "recall_macro": 0.085,
+                #     "f1_macro": 0.016108240933764364
+                #   },
+                # ...}
+                metrics_values[metric].append(metrics_json["metrics"][performanceMetricToMetricsKey[metric]])
+        print(f'adding metrics_values for {test_config["bias_type"]} strength {test_config["bias_strength"]} to datasets') if verbose else None
+        # print(f'{metrics_values}')
+        datasets.append(metrics_values)
+        # test_accuracies: list[float] = []
+        # test_accuracies = get_metrics_accuracies(test_config["batch_filepaths"])
+        print(f'datasets:') if verbose else None
+        # print(datasets)
+        print(f'{test_config["bias_type"]} strength {test_config["bias_strength"]} count: {len(metrics_values[PerformanceMetric.ACCURACY])}') if verbose else None
+
+    print("----") if verbose else None
+
+    latex_table = generate_performance_metrics_table(
+        datasets,
+        config_labels,
+        caption="Performance metrics (average over 30 trials) for test runs with 250 epochs, with and without bias",
+        label="tab:performance-metrics-250-epochs",
+        verbose=verbose,
+    )
+
+    print('% ---- performance metrics latex_table for 250 epochs ----\n')
+    print(latex_table)
+    print("\n\n")
+
+    print("----") if verbose else None
+
+    print('% ---- summary metrics latex_table for 250 epochs ----\n')
+
+    for target_metric in PerformanceMetric:
+
+        latex_summary_table = generate_summary_metrics_table(
+            datasets,
+            config_labels,
+            # e.g. target_performance_metric=PerformanceMetric.ACCURACY,
+            target_performance_metric=target_metric,
+            caption=f"{target_metric.value.capitalize()} summary metrics (avg. over 30 trials) for test runs with 250 epochs, with and without bias",
+            label=f"tab:summary-metrics-{target_metric.value}-250",
+            verbose=verbose,
+        )
+        print(latex_summary_table)
+        print("\n\n")
+
+        print("----") if verbose else None
+
+
+
 class PerformanceMetric(Enum):
     ACCURACY = 'accuracy'
     PRECISION = 'precision'
@@ -1647,9 +1759,9 @@ if __name__ == "__main__":
     # plot_250_epochs_histogram()
     
     # plot performance metrics tables and summary tables
-    generate_50_epochs_results_tables(verbose=False)
-    generate_150_epochs_results_tables(verbose=False)
-    # generate_250_epochs_results_tables()
+    # generate_50_epochs_results_tables(verbose=False)
+    # generate_150_epochs_results_tables(verbose=False)
+    generate_250_epochs_results_tables(verbose=False)
     
     # dummy datasets:
     test_datasets: list[dict[PerformanceMetric, list[float]]] = [
