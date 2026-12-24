@@ -202,8 +202,8 @@ def main():
 
     # empty string for save or load model will skip save or load
     # default_save_model: str = f"results/models/svc/svc_{default_mode}_subject_{default_subject_id}_{default_kernel}_kernel_{default_training_set_size}_training_samples_{file_datetime}.keras"
-    default_save_model: str = f"results/models/svc/svc_{default_mode}_subject_{default_subject_id}_{default_kernel}_kernel_{default_training_set_size}_training_samples_{file_datetime}.joblib"
-    # default_save_model: str = ""
+    # default_save_model: str = f"results/models/svc/svc_{default_mode}_subject_{default_subject_id}_{default_kernel}_kernel_{default_training_set_size}_training_samples_{file_datetime}.joblib"
+    default_save_model: str = ""
     # default_load_model: str = f"results/models/svc/svc_perp_subject_1_linear_kernel_500_training_samples_20260815_155235.joblib"
     # default_load_model: str = f"results/models/svc/svc_perp_subject_1_linear_kernel_2_training_samples_20260815_170742.joblib"
     default_load_model: str = ""

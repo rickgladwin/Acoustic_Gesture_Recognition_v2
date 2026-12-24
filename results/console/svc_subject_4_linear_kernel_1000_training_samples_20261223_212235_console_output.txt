@@ -1,0 +1,309 @@
+/Users/rickgladwin/Code/u_of_hull/dissertation/Acoustic_Gesture_Recognition_v2/.venv/bin/python /Users/rickgladwin/Code/u_of_hull/dissertation/Acoustic_Gesture_Recognition_v2/ultrasound_gesture_svc_classification.py
+WARNING:tensorflow:Mixed precision compatibility check (mixed_float16): WARNING
+Your GPU may run slowly with dtype policy mixed_float16 because it does not have compute capability of at least 7.0. Your GPU:
+  METAL, no compute capability (probably not an Nvidia GPU)
+See https://developer.nvidia.com/cuda-gpus for a list of GPUs and their compute capabilities.
+If you will use compatible GPU(s) not attached to this host, e.g. by running a multi-worker model, you can ignore this warning. This message will only be logged once
+-- Loading data from: /Users/rickgladwin/Code/u_of_hull/dissertation/bimbraw_2025_dataset/data/...
+x_train.shape: (4800, 409600)
+-- loaded 4800 training samples and 1200 test samples for 12 classes
+-- truncated training set to first 1000 samples
+Started SVM training (kernel=linear)…
+[LibSVM]*
+optimization finished, #iter = 97
+obj = -0.000129, rho = 0.151860
+nSV = 49, nBSV = 0
+*
+optimization finished, #iter = 129
+obj = -0.000009, rho = 0.424611
+nSV = 69, nBSV = 0
+*
+optimization finished, #iter = 136
+obj = -0.000010, rho = 0.354665
+nSV = 67, nBSV = 0
+*
+optimization finished, #iter = 173
+obj = -0.000012, rho = 0.366684
+nSV = 85, nBSV = 0
+*
+optimization finished, #iter = 138
+obj = -0.000009, rho = 0.352341
+nSV = 68, nBSV = 0
+*
+optimization finished, #iter = 124
+obj = -0.000007, rho = 0.283521
+nSV = 65, nBSV = 0
+*
+optimization finished, #iter = 146
+obj = -0.000007, rho = 0.247622
+nSV = 74, nBSV = 0
+*
+optimization finished, #iter = 143
+obj = -0.000006, rho = 0.183791
+nSV = 70, nBSV = 0
+*
+optimization finished, #iter = 106
+obj = -0.000005, rho = 0.012397
+nSV = 57, nBSV = 0
+*
+optimization finished, #iter = 133
+obj = -0.000008, rho = 0.238336
+nSV = 68, nBSV = 0
+*
+optimization finished, #iter = 143
+obj = -0.000010, rho = 0.199675
+nSV = 74, nBSV = 0
+*
+optimization finished, #iter = 116
+obj = -0.000169, rho = 0.138894
+nSV = 48, nBSV = 0
+*
+optimization finished, #iter = 150
+obj = -0.000012, rho = 0.131158
+nSV = 74, nBSV = 0
+*
+optimization finished, #iter = 153
+obj = -0.000011, rho = 0.096201
+nSV = 77, nBSV = 0
+*
+optimization finished, #iter = 133
+obj = -0.000012, rho = 0.177800
+nSV = 67, nBSV = 0
+*
+optimization finished, #iter = 153
+obj = -0.000011, rho = 0.166217
+nSV = 75, nBSV = 0
+*
+optimization finished, #iter = 163
+obj = -0.000010, rho = 0.094258
+nSV = 79, nBSV = 0
+*
+optimization finished, #iter = 152
+obj = -0.000010, rho = 0.036226
+nSV = 73, nBSV = 0
+*
+optimization finished, #iter = 135
+obj = -0.000009, rho = -0.187473
+nSV = 69, nBSV = 0
+*
+optimization finished, #iter = 172
+obj = -0.000010, rho = 0.057345
+nSV = 90, nBSV = 0
+*
+optimization finished, #iter = 133
+obj = -0.000009, rho = -0.007740
+nSV = 69, nBSV = 0
+*
+optimization finished, #iter = 123
+obj = -0.000136, rho = -0.297602
+nSV = 59, nBSV = 0
+*
+optimization finished, #iter = 149
+obj = -0.000015, rho = -0.192505
+nSV = 76, nBSV = 0
+*
+optimization finished, #iter = 145
+obj = -0.000017, rho = -0.106015
+nSV = 75, nBSV = 0
+*
+optimization finished, #iter = 161
+obj = -0.000017, rho = -0.116501
+nSV = 76, nBSV = 0
+*
+optimization finished, #iter = 163
+obj = -0.000015, rho = -0.173515
+nSV = 80, nBSV = 0
+*
+optimization finished, #iter = 145
+obj = -0.000015, rho = -0.267409
+nSV = 74, nBSV = 0
+*
+optimization finished, #iter = 126
+obj = -0.000010, rho = -0.450673
+nSV = 62, nBSV = 0
+*
+optimization finished, #iter = 159
+obj = -0.000014, rho = -0.203663
+nSV = 81, nBSV = 0
+*
+optimization finished, #iter = 151
+obj = -0.000013, rho = -0.252093
+nSV = 78, nBSV = 0
+*.*
+optimization finished, #iter = 141
+obj = -0.000015, rho = -0.041436
+nSV = 73, nBSV = 0
+*.*
+optimization finished, #iter = 146
+obj = -0.000013, rho = 0.047697
+nSV = 71, nBSV = 0
+*
+optimization finished, #iter = 140
+obj = -0.000013, rho = 0.038229
+nSV = 72, nBSV = 0
+*
+optimization finished, #iter = 142
+obj = -0.000014, rho = -0.029618
+nSV = 72, nBSV = 0
+*
+optimization finished, #iter = 133
+obj = -0.000011, rho = -0.084009
+nSV = 67, nBSV = 0
+*
+optimization finished, #iter = 114
+obj = -0.000008, rho = -0.294127
+nSV = 61, nBSV = 0
+*.*
+optimization finished, #iter = 167
+obj = -0.000013, rho = -0.053585
+nSV = 77, nBSV = 0
+*
+optimization finished, #iter = 131
+obj = -0.000012, rho = -0.134904
+nSV = 68, nBSV = 0
+*.*
+optimization finished, #iter = 168
+obj = -0.000019, rho = 0.115820
+nSV = 77, nBSV = 0
+*
+optimization finished, #iter = 149
+obj = -0.000012, rho = 0.067908
+nSV = 73, nBSV = 0
+*
+optimization finished, #iter = 159
+obj = -0.000011, rho = 0.014286
+nSV = 83, nBSV = 0
+*
+optimization finished, #iter = 131
+obj = -0.000009, rho = -0.045687
+nSV = 64, nBSV = 0
+*
+optimization finished, #iter = 109
+obj = -0.000007, rho = -0.211388
+nSV = 56, nBSV = 0
+*.*
+optimization finished, #iter = 173
+obj = -0.000012, rho = -0.035348
+nSV = 84, nBSV = 0
+*.*
+optimization finished, #iter = 181
+obj = -0.000019, rho = -0.199037
+nSV = 82, nBSV = 0
+*
+optimization finished, #iter = 156
+obj = -0.000071, rho = -0.120861
+nSV = 63, nBSV = 0
+*
+optimization finished, #iter = 150
+obj = -0.000015, rho = -0.081030
+nSV = 72, nBSV = 0
+*
+optimization finished, #iter = 128
+obj = -0.000014, rho = -0.146388
+nSV = 67, nBSV = 0
+*
+optimization finished, #iter = 109
+obj = -0.000009, rho = -0.332011
+nSV = 57, nBSV = 0
+*
+optimization finished, #iter = 144
+obj = -0.000013, rho = -0.098854
+nSV = 76, nBSV = 0
+*
+optimization finished, #iter = 148
+obj = -0.000013, rho = -0.182519
+nSV = 71, nBSV = 0
+*
+optimization finished, #iter = 163
+obj = -0.000023, rho = -0.095656
+nSV = 71, nBSV = 0
+*
+optimization finished, #iter = 156
+obj = -0.000026, rho = -0.215624
+nSV = 68, nBSV = 0
+*
+optimization finished, #iter = 120
+obj = -0.000011, rho = -0.440309
+nSV = 58, nBSV = 0
+*
+optimization finished, #iter = 150
+obj = -0.000013, rho = -0.098189
+nSV = 76, nBSV = 0
+*
+optimization finished, #iter = 142
+obj = -0.000011, rho = -0.153786
+nSV = 75, nBSV = 0
+*
+optimization finished, #iter = 114
+obj = -0.000130, rho = -0.151230
+nSV = 56, nBSV = 0
+*
+optimization finished, #iter = 137
+obj = -0.000011, rho = -0.358329
+nSV = 70, nBSV = 0
+*.*
+optimization finished, #iter = 178
+obj = -0.000013, rho = -0.030140
+nSV = 87, nBSV = 0
+*
+optimization finished, #iter = 152
+obj = -0.000010, rho = -0.110827
+nSV = 79, nBSV = 0
+*
+optimization finished, #iter = 71
+obj = -0.000113, rho = -0.433346
+nSV = 36, nBSV = 0
+*
+optimization finished, #iter = 148
+obj = -0.000012, rho = 0.039858
+nSV = 77, nBSV = 0
+*
+optimization finished, #iter = 121
+obj = -0.000010, rho = -0.044479
+nSV = 63, nBSV = 0
+*
+optimization finished, #iter = 138
+obj = -20.000010, rho = 0.235371
+nSV = 70, nBSV = 1
+*
+optimization finished, #iter = 101
+obj = -0.000007, rho = 0.134524
+nSV = 56, nBSV = 0
+*
+optimization finished, #iter = 127
+obj = -0.000173, rho = -0.237424
+nSV = 60, nBSV = 0
+Total nSV = 730
+Training finished.
+training duration: 00:01:50.533
+
+[perp/Subject_4] Predicting and calculating metrics on 1200 test samples...
+Testing finished.
+testing duration: 00:01:40.45
+
+[perp/Subject_4]   Test Accuracy: 0.9908
+[perp/Subject_4] Random Accuracy: 0.0833
+[perp/Subject_4] Macro Precision: 0.9908  Macro Recall: 0.9908  Macro F1: 0.9908
+1.7.2
+sklearn.metrics._classification
+odict_keys(['y_true', 'y_pred', 'labels', 'sample_weight', 'normalize'])
+SVC Confusion Matrix:
+[[100   0   0   0   0   0   0   0   0   0   0   0]
+ [  1  99   0   0   0   0   0   0   0   0   0   0]
+ [  0   1  99   0   0   0   0   0   0   0   0   0]
+ [  0   0   1  99   0   0   0   0   0   0   0   0]
+ [  0   0   0   1  99   0   0   0   0   0   0   0]
+ [  0   0   0   0   1  99   0   0   0   0   0   0]
+ [  0   0   0   0   0   1  99   0   0   0   0   0]
+ [  0   0   0   0   0   0   1  99   0   0   0   0]
+ [  0   0   0   0   0   0   0   1  99   0   0   0]
+ [  0   0   0   0   0   0   0   0   1  99   0   0]
+ [  0   0   0   0   0   0   0   0   0   1  99   0]
+ [  0   0   0   0   0   0   0   0   0   0   1  99]]
+printing scikit-learn confusion_matrix
+saving cm plot to results/figs/svc/cm_svc_subject_4_linear_kernel_1000_training_samples_20261223_212235_labelled.png
+Saved confusion matrix to: results/figs/svc/cm_svc_subject_4_linear_kernel_1000_training_samples_20261223_212235.png
+-- saving JSON results to 'results/metrics/svc/metrics_svc_subject_4_linear_kernel_1000_training_samples_20261223_212235.json'...
+Saved metrics JSON to: results/metrics/svc/metrics_svc_subject_4_linear_kernel_1000_training_samples_20261223_212235.json
+
+Process finished with exit code 0
