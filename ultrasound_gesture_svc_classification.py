@@ -81,7 +81,7 @@ from visualizations import set_global_matplotlib_font, save_confusion_matrix_png
 # ----------------------------
 # Data loading
 # ----------------------------
-def load_subject_arrays(root, mode, subject):
+def load_subject_arrays(root, mode, subject, image_dimension: int|None = None):
     """
     Loads X_m_train.npy, X_m_test.npy, y_m_train.npy, y_m_test.npy
     from <root>/<mode>/<subject> and flattens X for SVM.
@@ -95,6 +95,16 @@ def load_subject_arrays(root, mode, subject):
     y_train = y_train.astype(np.int64).ravel()
     y_test  = y_test.astype(np.int64).ravel()
     
+    print(f"loaded x_train with shape {x_train.shape}")
+    print(f"loaded x_test with shape {x_test.shape}")
+   
+    # resize if image_dimension is supplied
+    if image_dimension is not None:
+        x_train = tf.image.resize(x_train, size=(image_dimension, image_dimension)).numpy()
+        x_test = tf.image.resize(x_test, size=(image_dimension, image_dimension)).numpy()
+        print(f"resized x_train to shape {x_train.shape}")
+        print(f"resized x_test to shape {x_test.shape}")
+    
     # TODO: use Hilbert curve in place of flatten to vectorize image data?
     #  NOTE: this may not make a difference if the SVC algorithm calculates based
     #  on every value in the datapoint in relation to every other (that is, the
@@ -107,7 +117,7 @@ def load_subject_arrays(root, mode, subject):
     if x_test.ndim  == 3: x_test  = x_test[..., np.newaxis]
     x_train = x_train.reshape(x_train.shape[0], -1).astype("float32")
     x_test  = x_test.reshape(x_test.shape[0], -1).astype("float32")
-
+    
     num_classes = int(max(y_train.max(), y_test.max()) + 1)
     return (x_train, y_train), (x_test, y_test), num_classes
 
@@ -189,6 +199,9 @@ def main():
     # reduce the number of training samples and/or switch to a linear kernel.
     default_kernel: str = "linear" # one of ["linear", "rbf"]
     default_training_set_size: int = 1000 # -1 for unrestricted, 4800 in the actual set
+    # default_image_dimension: int = None
+    # default_image_dimension: int = 320
+    default_image_dimension: int = 224
     # default_subject_id: str = "1"
     # default_subject_id: str = "2"
     # default_subject_id: str = "3"
@@ -201,9 +214,9 @@ def main():
     default_cm_labelled_filepath: str = f"results/figs/svc/cm_svc_subject_{default_subject_id}_{default_kernel}_kernel_{default_training_set_size}_training_samples_{file_datetime}_labelled.png"
 
     # empty string for save or load model will skip save or load
-    # default_save_model: str = f"results/models/svc/svc_{default_mode}_subject_{default_subject_id}_{default_kernel}_kernel_{default_training_set_size}_training_samples_{file_datetime}.keras"
+    default_save_model: str = f"results/models/svc/svc_{default_mode}_subject_{default_subject_id}_{default_kernel}_kernel_{default_training_set_size}_training_samples_{file_datetime}.keras"
     # default_save_model: str = f"results/models/svc/svc_{default_mode}_subject_{default_subject_id}_{default_kernel}_kernel_{default_training_set_size}_training_samples_{file_datetime}.joblib"
-    default_save_model: str = ""
+    # default_save_model: str = ""
     # default_load_model: str = f"results/models/svc/svc_perp_subject_1_linear_kernel_500_training_samples_20260815_155235.joblib"
     # default_load_model: str = f"results/models/svc/svc_perp_subject_1_linear_kernel_2_training_samples_20260815_170742.joblib"
     default_load_model: str = ""
@@ -229,6 +242,7 @@ def main():
     ap.add_argument("--max-iter", type=int, default=default_max_iterations, help="Max iterations (-1 for no limit).")
     ap.add_argument("--class-weight", type=str, default="",
         help="'' for None, or 'balanced' to rebalance by class frequency.")
+    ap.add_argument("--image-dimension", type=int, default=default_image_dimension, help="Image dimension (default: 224).")
     ap.add_argument("--no-scale", action="store_true", help="Disable StandardScaler (not recommended).")
 
     # Save / load
@@ -241,15 +255,16 @@ def main():
     args = ap.parse_args()
 
     print(f"-- Loading data from: {args.root}...")
-
+    
     # Data
     (x_train, y_train), (x_test, y_test), num_classes = load_subject_arrays(
-        args.root, args.mode, args.subject
+        args.root, args.mode, args.subject, args.image_dimension
     )
     # x_train data are flattened image vectors of size length x width
     # i.e. (length)^2, so sqrt(len(<flattened image vector>)) == length
     image_dimension = int(np.sqrt(x_train.shape[1])) 
     print(f"x_train.shape: {x_train.shape}")
+    print(f"x_train image shape")
     print(f"-- loaded {len(x_train)} training samples and {len(x_test)} test samples for {num_classes} classes")
     
     # Reduce dataset size (uses less RAM)
@@ -396,6 +411,7 @@ def main():
                 "class_weight": (None if args.class_weight == "" else args.class_weight),
                 "standardize": (not args.no_scale),
             },
+            "training_details": training_details,
         }
         dump_json(result, args.out)
         print(f"Saved metrics JSON to: {args.out}")
