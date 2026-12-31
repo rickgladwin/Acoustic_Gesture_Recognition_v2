@@ -8,9 +8,11 @@
 import json
 import re
 from enum import Enum
+from os import PathLike
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 from matplotlib import pyplot as plt
 from tabulate import tabulate
 
@@ -1639,6 +1641,117 @@ def generate_summary_metrics_table(datasets: list[dict[PerformanceMetric, list[f
     return latex_table
 
 
+def generate_svc_test_duration_plot() -> None:
+    """
+    Generate a plot of SVC test duration using test runs with varying conditions
+    """
+    # Subject_4 SVC training and testing data, on Mac M1 Pro
+    svc_test_duration_data = [
+        ['training_set_size', 'training_duration', 'testing_set_size', 'testing_duration', 'test_accuracy'],
+        [200, pd.to_timedelta('00:00:02.278').total_seconds(), 1200, pd.to_timedelta('00:00:07.290').total_seconds(), 0.9750],
+        [200, pd.to_timedelta('00:00:02.352').total_seconds(), 1200, pd.to_timedelta('00:00:07.305').total_seconds(), 0.9750],
+        [1000, pd.to_timedelta('00:01:30.909').total_seconds(), 1200, pd.to_timedelta('00:01:48.128').total_seconds(), 0.9908],
+        [200, pd.to_timedelta('00:00:02.532').total_seconds(), 1200, pd.to_timedelta('00:00:08.207').total_seconds(), 0.9750],    
+    ]
+    
+    one_k_training_sample_test_duration = pd.to_timedelta('00:01:48.128')
+    one_k_training_seconds: float = one_k_training_sample_test_duration.total_seconds()
+    print(f'one_k_training_seconds: {one_k_training_seconds}')
+    print(f'one_k_training_seconds_per_test: {one_k_training_seconds / 1200 * 1000}ms')
+    
+    svc_df = pd.DataFrame(svc_test_duration_data[1:], columns=svc_test_duration_data[0])
+    test_durations_per_image = svc_df['testing_duration'] / svc_df['testing_set_size']
+    print(f'test_durations_per_image:\n{test_durations_per_image}')
+    svc_df['test_duration_per_image'] = test_durations_per_image
+    
+    pd.set_option('display.max_columns', None)
+    pd.set_option('display.max_rows', None)
+    print(svc_df.head())
+
+
+# metrics_results_cnn: list[Path] = [
+#     results/metrics/cnn/metrics_cnn_subject_1_200_epochs_20260808_231338.json
+#     results/metrics/cnn/metrics_cnn_subject_2_200_epochs_20260808_232211.json
+#     results/metrics/cnn/metrics_cnn_subject_3_200_epochs_20260808_233430.json
+#     results/metrics/cnn/metrics_cnn_subject_4_1_epochs_1e-06_lr_0.4_drop_20260815_182647.json
+#     results/metrics/cnn/metrics_cnn_subject_4_1_epochs_1e-06_lr_0.4_drop_20260815_182755.json
+#     results/metrics/cnn/metrics_cnn_subject_4_1_epochs_1e-06_lr_0.4_drop_20260815_182917.json
+#     results/metrics/cnn/metrics_cnn_subject_4_1_epochs_1e-06_lr_0.4_drop_20260815_183049.json
+# ]
+
+
+def flatten_json(json_obj) -> dict:
+    """
+    Flattens a nested JSON object into a single-level dictionary.
+    WARNING: if there are duplicate keys at different levels in the JSON, the last value for the key will be used.
+    param json_obj: the JSON object to flatten
+    returns: the flattened JSON object
+    """
+    flattened = {}
+    for key, value in json_obj.items():
+        if isinstance(value, dict):
+            flattened.update(flatten_json(value))
+        else:
+            flattened[key] = value
+    return flattened
+
+
+def generate_cnn_subject_comparison_table(metrics_parent_folder: Path, image_size: int|None = None, epochs: int|None = None) -> None:
+    """
+    Generates a table showing performance metrics for the CNN model by subject dataset
+    param metrics_parent_folder: parent folder containing the metrics files. Should contain .json files.
+    param image_size: pixel dimensions of each side of the square image. Used to filter the metrics.
+    param epochs: number of epochs used to train the model. Used to filter the metrics.
+    """
+    # get JSON objects for all metrics files
+    metrics_paths = list(metrics_parent_folder.glob('*.json'))
+    
+    metrics_rows: list[dict[str, object]] = []
+    
+    for metrics_path in metrics_paths:
+        metrics: dict[str, object] = get_metrics_results(metrics_path)
+        metrics_flattened = flatten_json(metrics)
+        # add a column for a trial identifier (the unique datetime id for the trial start)
+        metrics_filename_stem_components: list[str] = metrics_path.stem.split('_')
+        trial_id: str = '_'.join(metrics_filename_stem_components[-2:])
+        metrics_flattened['trial_id'] = trial_id
+        metrics_rows.append(metrics_flattened)
+        
+    
+    print(f'metrics_rows:\n{metrics_rows}')
+    
+    cnn_df = pd.DataFrame(metrics_rows)
+    
+    print(f'cnn_df.shape: {cnn_df.shape}')
+    
+    # filter by image_size and epochs if provided
+    image_size_text: str = ''
+    epochs_text: str = ''
+    if image_size is not None:
+        cnn_df = cnn_df[cnn_df['image_size'] == image_size]
+        image_size_text = f', image size filter: {image_size}px'
+    if epochs is not None:
+        cnn_df = cnn_df[cnn_df['epochs'] == epochs]
+        epochs_text = f', epochs filter: {epochs}'
+        
+    print(f'cnn_df.shape after filters: {cnn_df.shape}')
+    
+    print(f'results from metrics parent folder {metrics_parent_folder}{image_size_text}{epochs_text}')
+    
+    pd.set_option('display.max_columns', None)
+    pd.set_option('display.max_rows', None)
+    print(cnn_df.head(200))
+    
+    # get highest accuracy for each subject, given these filters
+    print(f'\n---- Highest accuracy for each subject{image_size_text}{epochs_text}')
+    subjects = cnn_df['subject'].unique()
+    for subject in subjects:
+        subject_df = cnn_df[cnn_df['subject'] == subject]
+        highest_accuracy = subject_df['accuracy'].max()
+        print(f'subject: {subject}, highest accuracy: {highest_accuracy}')
+    print(f'----')
+    
+
 if __name__ == "__main__":
     # plot histograms
     # plot_50_epochs_histogram()
@@ -1646,13 +1759,24 @@ if __name__ == "__main__":
     # plot_250_epochs_histogram()
     
     # plot performance metrics tables and summary tables
-    generate_50_epochs_results_tables(verbose=False)
-    generate_150_epochs_results_tables(verbose=False)
-    generate_250_epochs_results_tables(verbose=False)
+    # generate_50_epochs_results_tables(verbose=False)
+    # generate_150_epochs_results_tables(verbose=False)
+    # generate_250_epochs_results_tables(verbose=False)
+    
+    # plot test duration data
+    # generate_svc_test_duration_plot()
+    
+    # plot metrics results
+    # source_metrics_folder: Path = Path('results/metrics/cnn')
+    source_metrics_folder: Path = Path('results/metrics/vit')
+    image_size_filter: int = 224
+    # image_size_filter: int = None
+    epochs_filter: int = 250
+    # epochs_filter: int = None
+    generate_cnn_subject_comparison_table(
+        metrics_parent_folder=source_metrics_folder,
+        image_size=image_size_filter,
+        epochs=epochs_filter
+    )
     
     print("\ndone.")
-    
-    # TODO: reconcile mean accuracy for sigmoid 0.25 150 (which 30 of 33?) etc.
-    # NOTE: mean for sigmoid 4.00, combo 4.00 match. combo 0.25 does not.
-    # review calculations in spreadsheet as well as those here. Is it possible some of the runs are mislabeled?
-    
